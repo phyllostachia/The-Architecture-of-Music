@@ -1,0 +1,34 @@
+.piano-svg .w-key {
+  fill: var(--key-white);
+  stroke: var(--border-strong);
+  stroke-width: 1.1;
+  cursor: pointer;
+  transition: fill 0.08s;
+}
+.piano-svg .w-key:hover {
+  fill: var(--bg-subtle);
+}
+.piano-svg .b-key {
+  fill: var(--key-black);
+  stroke: #111;
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill 0.08s;
+}
+.piano-svg .b-key:hover {
+  fill: #44403B;
+}
+.piano-svg .w-key.active,
+.piano-svg .b-key.active {
+  fill: var(--key-active) !important;
+}
+.piano-svg .w-key.anchor-mark,
+.piano-svg .b-key.anchor-mark {
+  fill: var(--voice-1) !important;
+}
+.interval-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.45rem;
+  margin: 0.85rem 0;
+}

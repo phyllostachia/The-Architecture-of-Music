@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 1 章 声音如何成为音乐 · 《音乐的构造与表达》</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/app.js"></script>
+</head>
+<body>
+  <div class="book-layout">
+    <aside class="sidebar"><a href="index.html">返回目录</a></aside>
+
+    <main class="main-pane">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-eyebrow">第一篇 · 第 1 章</div>
+          <h1 class="chapter-title">声音如何成为音乐</h1>
+          <p class="chapter-lead">窗外的雨滴、地铁进站的气流与指尖按下的琴键同样是空气的振动，它们之所以分属日常噪音与音乐艺术，不在于声音本身的贵贱，而在于声音与声音之间是否被赋予了可感知的秩序与心理方向。</p>
+        </header>
+
+        <p>每一个第一次打开数字音频工作站（DAW）的创作者，都会面对同一片令人晕眩的空白网格：左边排列着成百上千种采样音色与合成器预置，右边是能够无限向右延伸的时间轴。很多初学者之所以在写下两三个音之后就陷入停滞，是因为他们把音乐想象成了某种依赖神秘灵感的魔法，却没有意识到作曲与编曲在最底层其实是一门高度可操作的造型手艺。</p>
+
+        <p>要想让脑海里一段模糊的情绪、一幅黄昏的画面或者一句欲言又止的台词变成真正能被听见的音乐，我们首先要看清自己手里究竟握着哪些旋钮。当你剥去所有流派术语与复杂的插件界面之后，世界上一切音乐——从巴赫的管风琴赋格，到初音未来每分钟两百拍的电子摇滚——归根结底都只在操纵声音的四个基本属性。</p>
+
+        <h2 id="sec-1-1"><span class="sec-num">1.1</span>声音的四个基本属性</h2>
+
+        <p>试着在安静的房间里听一声钢琴单音从响起到彻底消失的全过程，我们的听觉系统会同时从四个维度对这个声音完成测量，而这四个维度恰好对应着你在数字音乐工程里每一次鼠标拖拽或手指触键所修改的参数。</p>
+
+        <p>第一个属性是<strong>音高（Pitch）</strong>，它取决于声源每秒钟周期性振动的快慢（频率），在听觉上表现为声音的“高”与“低”。当振动足够规律、频率清晰可辨时，我们就得到了可以写出旋律与和弦的乐音；当振动杂乱无章、不具备明确基频时，我们就得到了像军鼓沙响、踩镲嘶鸣或呼吸气流那样的噪音乐器声，而这两类声音在现代编曲中同样不可或缺。</p>
+
+        <p>第二个属性是<strong>时值（Duration）</strong>，也就是一个声音从发声到终止所占据的时间跨度，以及两个声音在时间轴上的先后间隔。很多初学者在编曲时只关心按下了什么音，却忽略了手指什么时候抬起来，殊不知一个干脆利落的短促断奏与一个绵延不绝的长音，即便音高完全相同，在律动与呼吸感上也是截然不同的两种语言。</p>
+
+        <p>第三个属性是<strong>强度（Intensity / Loudness）</strong>，即声音的轻重强弱，在物理上对应振动的幅度，在 MIDI 编辑中通常与力度（Velocity）和音量包络相连。强度从来不只是单纯的分贝大小，当你用力砸下钢琴琴键与轻轻抚触琴键时，声音不仅变响了，它的冲击感与情绪张力也随之发生了质变，音乐中的重音、呼吸起伏与远近空间感很大程度上都建立在强度的对比之上。</p>
+
+        <p>第四个属性是<strong>音色（Timbre）</strong>，它是让同样演奏中央 C 的长笛、大提琴、电吉他与方波合成器听起来截然不同的声音质地。音色由基频之上的泛音分布比例以及声音在起音、持续、衰减瞬间的动态形态共同决定，在数字音乐制作中，我们不仅像古典作曲家那样挑选现成的乐器音色，更可以通过合成器与效果器亲手捏造出自然界从未存在过的听觉触感。</p>
+
+        <div class="widget-card" id="widget-four-attrs">
+          <div class="widget-header">
+            <div class="widget-title">
+              <span class="widget-tag">听一听 · 实验</span>
+              单音的四维变量操纵台
+            </div>
+            <div class="widget-controls">
+              <button class="btn primary" id="attr-play-btn" type="button">试听当前声音</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <label>音高 <input type="range" id="attr-pitch" min="48" max="76" value="60" /> <code id="attr-pitch-val">C4 (261.6 Hz)</code></label>
+            <label>时值 <input type="range" id="attr-dur" min="10" max="140" value="55" /> <code id="attr-dur-val">0.55 s</code></label>
+          </div>
+          <div class="control-row">
+            <label>强度 <input type="range" id="attr-vel" min="15" max="100" value="65" /> <code id="attr-vel-val">65%</code></label>
+            <label>音色
+              <select id="attr-wave" class="btn" style="padding: 0.2rem 0.5rem;">
+                <option value="piano">温润电钢（复合泛音）</option>
+                <option value="sine">纯净正弦波（无泛音）</option>
+                <option value="triangle">柔和三角波（奇次弱泛音）</option>
+                <option value="sawtooth">明亮锯齿波（丰富泛音）</option>
+              </select>
+            </label>
+          </div>
+
+          <svg class="diagram-svg" viewBox="0 0 680 150" aria-label="声音四属性动态示意图">
+            <!-- 背景坐标 -->
+            <line x1="50" y1="20" x2="50" y2="128" class="axis-line" />
+            <line x1="50" y1="128" x2="650" y2="128" class="axis-line" />
+            <line x1="50" y1="74" x2="650" y2="74" class="grid-line" stroke-dasharray="4 4" />
+            <text x="14" y="30" font-size="11" class="muted-text">高 / 强</text>
+            <text x="14" y="126" font-size="11" class="muted-text">低 / 弱</text>
+            <text x="610" y="145" font-size="11" class="muted-text">时间 (时值) →</text>
+            <!-- 动态音符块与波形预览 -->
+            <rect id="attr-note-box" x="64" y="54" width="220" height="36" rx="4" fill="var(--voice-1)" opacity="0.22" stroke="var(--voice-1)" stroke-width="1.6" />
+            <path id="attr-wave-path" d="" fill="none" stroke="var(--voice-2)" stroke-width="2" />
+          </svg>
+
+          <div class="figure-caption">
+            <strong>图 1-1　声音的四个可操纵变量。</strong>拖动滑块并点击试听：矩形的垂直位置代表<strong>音高</strong>，水平宽度代表<strong>时值</strong>，厚度与波形振幅代表<strong>强度</strong>，内部曲线的几何形态代表决定<strong>音色</strong>的泛音结构。
+          </div>
+        </div>
+
+        <h2 id="sec-1-2"><span class="sec-num">1.2</span>音乐中的三个尺度：声音、事件与结构</h2>
+
+        <p>拥有了这四个变量，我们依然只拥有一块块散落的砖石。一块孤立的声音之所以还不是音乐，是因为听众在听到它的那一刻无从判断它从哪里来、要到哪里去；只有当多个声音在时间中被组织进不同层级的尺度里，物理振动才会转化为具有意义的音乐语言。在创作中，你必须学会在三个截然不同的观察尺度之间随时切换镜头。</p>
+
+        <p>在最微观的<strong>声音（Sound）尺度</strong>上，你的注意力集中在几十毫秒到一两秒之内，关心的是单颗音符的质感——比如这声合成器贝斯的起音够不够有弹性，这把小提琴的长音有没有自然的呼吸起伏，这一声底鼓的低频会不会浑浊。这是音色设计、演奏触键与混音师最敏感的层面。</p>
+
+        <p>当你把镜头拉远到几秒钟的范围，若干个声音便组合成了一个可辨认的<strong>事件（Event / Gesture）尺度</strong>，也就是我们常说的动机、节奏型、和弦连接或乐句。在这个尺度上，听众听到的不再是孤立的 C、D、E 三个频率，而是一个像“叹息”“助跑”“叩门”或“追问”那样完整的音乐动作。事件是音乐真正的词汇与短语，一首曲子能不能在头五秒钟抓住耳朵，几乎完全取决于它的核心事件是否鲜明。</p>
+
+        <p>当你把镜头进一步拉远到几十秒乃至几分钟的全局视角，众多事件在时间长河中的排列、铺垫、冲突、高潮与收束就构成了宏观的<strong>结构（Structure）尺度</strong>。同一个优美的四小节事件，放在全曲开头悄然浮现，与在漫长压抑的铺垫之后全奏爆发，给听众带来的心理震撼天差地别。成熟的制作人从不会只盯着眼前的两小节网格埋头苦填，而是在捏造微观声音的同时，心里始终装着中观事件的姿态与宏观结构的叙事地图。</p>
+
+        <figure class="figure-card">
+          <svg class="diagram-svg" viewBox="0 0 680 215" aria-label="音乐的三个尺度示意图">
+            <!-- 尺度 1：微观声音 -->
+            <text x="16" y="34" font-size="12" font-weight="600">微观 · 声音</text>
+            <text x="16" y="50" font-size="10.5" class="muted-text">毫秒～秒（音色/包络）</text>
+            <rect x="145" y="16" width="110" height="44" rx="3" fill="var(--bg-paper)" stroke="var(--voice-3)" stroke-width="1.4" />
+            <path d="M155,50 L166,24 L182,36 L225,38 L246,50" fill="none" stroke="var(--voice-3)" stroke-width="2" />
+            <text x="268" y="42" font-size="11.5" class="muted-text">← 单颗音符的起音冲击、泛音亮度与尾音衰减</text>
+
+            <!-- 连接虚线 -->
+            <line x1="200" y1="60" x2="178" y2="86" class="grid-line" stroke-dasharray="3 3" />
+
+            <!-- 尺度 2：中观事件 -->
+            <text x="16" y="106" font-size="12" font-weight="600">中观 · 事件</text>
+            <text x="16" y="122" font-size="10.5" class="muted-text">2～10 秒（动机/乐句）</text>
+            <rect x="145" y="86" width="270" height="46" rx="3" fill="var(--bg-paper)" stroke="var(--voice-1)" stroke-width="1.4" />
+            <rect x="157" y="108" width="32" height="10" rx="2" fill="var(--voice-1)" />
+            <rect x="195" y="100" width="32" height="10" rx="2" fill="var(--voice-1)" />
+            <rect x="233" y="93" width="56" height="10" rx="2" fill="var(--voice-2)" />
+            <rect x="302" y="103" width="26" height="10" rx="2" fill="var(--voice-1)" />
+            <rect x="334" y="112" width="66" height="10" rx="2" fill="var(--voice-1)" />
+            <text x="428" y="113" font-size="11.5" class="muted-text">← 若干音符聚合成有方向的动作与句读</text>
+
+            <!-- 连接虚线 -->
+            <line x1="280" y1="132" x2="215" y2="158" class="grid-line" stroke-dasharray="3 3" />
+
+            <!-- 尺度 3：宏观结构 -->
+            <text x="16" y="178" font-size="12" font-weight="600">宏观 · 结构</text>
+            <text x="16" y="194" font-size="10.5" class="muted-text">分钟级（段落/叙事弧）</text>
+            <rect x="145" y="158" width="515" height="44" rx="3" fill="var(--bg-paper)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <rect x="151" y="164" width="84" height="32" rx="2" fill="var(--voice-1)" opacity="0.18" />
+            <text x="193" y="184" font-size="11" text-anchor="middle">引入 A</text>
+            <rect x="240" y="164" width="105" height="32" rx="2" fill="var(--voice-1)" opacity="0.3" />
+            <text x="292" y="184" font-size="11" text-anchor="middle">铺垫发展 A'</text>
+            <rect x="350" y="164" width="115" height="32" rx="2" fill="var(--voice-4)" opacity="0.28" />
+            <text x="407" y="184" font-size="11" text-anchor="middle">对比积蓄 B</text>
+            <rect x="470" y="164" width="118" height="32" rx="2" fill="var(--voice-2)" opacity="0.36" />
+            <text x="529" y="184" font-size="11" font-weight="600" text-anchor="middle">高潮释放 C</text>
+            <rect x="593" y="164" width="61" height="32" rx="2" fill="var(--voice-3)" opacity="0.22" />
+            <text x="623" y="184" font-size="11" text-anchor="middle">余韵</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>图 1-2　创作视野的三个层级。</strong>优秀的音乐作品在微观上经得起耳机放大审视，在中观上拥有令人过耳不忘的动机姿态，在宏观上具备清晰的能量起落。
+          </figcaption>
+        </figure>
+
+        <h2 id="sec-1-3"><span class="sec-num">1.3</span>重复、变化、对比与听觉预期</h2>
+
+        <p>为什么一段事件序列会让听众觉得“顺理成章”“扣人心弦”或者“索然无味”？答案藏在人类大脑处理时间信息的基本本能里：我们的大脑不是一台被动录音的磁带机，而是一台永不停歇的<strong>预测机器</strong>。每当音乐在时间中展开，听众的潜意识都在根据刚刚听到的规律，实时猜测下一秒钟将会发生什么。</p>
+
+        <p>这就引出了音乐组织中最核心的一对辩证关系——<strong>重复建立秩序，变化产生信息</strong>。如果一段声音从头到尾没有任何一个元素重复，每一秒都是全新的音高、全新的节奏和全新的音色，听众的大脑就无法归纳出任何规律，预测机制彻底失效，这段声音听起来就像随机滚落楼梯的杂物，令人疲惫而迷茫；反过来，如果一个极其简单的形态毫无变化地机械重复几十遍，听众在第三遍时就已经百分之百猜透了后续的一切，注意力便会迅速涣散，产生厌倦。</p>
+
+        <p>真正令人上瘾的音乐，总是在“满足预期”与“制造意外”的刀锋上跳舞。我们先通过<strong>重复（Repetition）</strong>向听众许下一个清晰的承诺，让耳朵建立起安全感与归属感；紧接着通过<strong>变化（Variation）</strong>——保留原有的节奏骨架却悄悄抬高音高，或者保留旋律轮廓却抽空脚下的重拍——让听众既认出这是熟悉的老朋友，又感受到新鲜的推力；当原有材料的潜力被充分挖掘、情绪需要转折时，我们再引入性格截然不同的新材料形成<strong>对比（Contrast）</strong>，最后在更高的能量层级上召回最初的核心特征，达成全曲的<strong>统一（Unity）</strong>。</p>
+
+        <div class="widget-card">
+          <div class="widget-header">
+            <div class="widget-title">
+              <span class="widget-tag">听一听 · 对比</span>
+              预期、厌倦与惊喜的三种时间组织
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.9rem;">点击下方三组同样由 12 个音组成的短句，体会大脑预测机制在不同组织方式下的心理反馈：</p>
+          <div class="widget-controls" style="margin-bottom: 0.6rem;">
+            <button class="btn" type="button" id="exp-btn-random">① 完全随机（无法建立预期）</button>
+            <button class="btn" type="button" id="exp-btn-rigid">② 死板重复（预期过早耗尽）</button>
+            <button class="btn primary" type="button" id="exp-btn-musical">③ 重复 + 变化推进（预期与意外的平衡）</button>
+          </div>
+          <div class="readout-strip" id="exp-desc">
+            点击上方按钮试听：观察第三组如何通过前两次重复建立规律，并在第三次打破惯性推向高点。
+          </div>
+        </div>
+
+        <p>无论是在古典奏鸣曲、日系流行副歌还是 Techno 舞曲里，“事不过三”都是一条极为好用的经验法则：第一次陈述提出想法，第二次重复确认规律，第三次则在听众以为还会原样重来时给出决定性的变化与推进（即经典的 <code>A - A - A'</code> 或“起、承、转”逻辑）。当你学会主动设计听众的预期，什么时候给他们意料之中的落点，什么时候故意悬置甚至欺骗他们的耳朵，你就真正跨过了从“拼凑音符”到“引导听觉”的门槛。</p>
+
+        <h2 id="sec-1-4"><span class="sec-num">1.4</span>横向的时间与纵向的同时性</h2>
+
+        <p>如果把一段音乐放进钢琴卷帘窗或五线谱里审视，你会发现它如同一块编织精密的织物，同时向两个正交的方向延展：一个是<strong>横向的时间轴</strong>，音符先后接续，形成了节奏、律动、旋律线条以及段落的演进；另一个是<strong>纵向的音高与频率轴</strong>，多个声音在同一时刻重叠鸣响，形成了音程、和弦、低音支撑以及不同乐器层之间的声部织体。</p>
+
+        <figure class="figure-card">
+          <svg class="diagram-svg" viewBox="0 0 680 195" aria-label="横向时间与纵向同时性示意图">
+            <!-- 坐标轴 -->
+            <line x1="70" y1="22" x2="70" y2="162" class="axis-line" />
+            <line x1="70" y1="162" x2="645" y2="162" class="axis-line" />
+            <text x="20" y="95" font-size="11.5" font-weight="600" fill="var(--voice-2)">纵向：同时性</text>
+            <text x="20" y="112" font-size="10" class="muted-text">(和声 / 声部 / 频谱)</text>
+            <text x="515" y="184" font-size="11.5" font-weight="600" fill="var(--voice-1)">横向：时间流动 (旋律 / 律动) →</text>
+
+            <!-- 纵向切片高亮框 -->
+            <rect x="296" y="26" width="66" height="130" rx="3" fill="var(--accent-soft)" stroke="var(--voice-2)" stroke-dasharray="4 3" />
+            <text x="329" y="20" font-size="10.5" text-anchor="middle" fill="var(--voice-2)">某一时刻的和声切片</text>
+
+            <!-- 第一声部：高音旋律 -->
+            <rect x="90" y="48" width="62" height="12" rx="2" fill="var(--voice-1)" />
+            <rect x="158" y="38" width="62" height="12" rx="2" fill="var(--voice-1)" />
+            <rect x="226" y="56" width="64" height="12" rx="2" fill="var(--voice-1)" />
+            <rect x="296" y="34" width="128" height="12" rx="2" fill="var(--voice-1)" />
+            <rect x="430" y="48" width="84" height="12" rx="2" fill="var(--voice-1)" />
+            <rect x="520" y="58" width="104" height="12" rx="2" fill="var(--voice-1)" />
+
+            <!-- 第二声部：内声部流动 -->
+            <rect x="90" y="88" width="130" height="11" rx="2" fill="var(--voice-3)" />
+            <rect x="226" y="96" width="64" height="11" rx="2" fill="var(--voice-3)" />
+            <rect x="296" y="82" width="128" height="11" rx="2" fill="var(--voice-3)" />
+            <rect x="430" y="92" width="194" height="11" rx="2" fill="var(--voice-3)" />
+
+            <!-- 第三声部：低音支撑 -->
+            <rect x="90" y="132" width="200" height="13" rx="2" fill="var(--voice-4)" />
+            <rect x="296" y="122" width="128" height="13" rx="2" fill="var(--voice-4)" />
+            <rect x="430" y="136" width="194" height="13" rx="2" fill="var(--voice-4)" />
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>图 1-3　音乐的经线与纬线。</strong>钢琴卷帘窗最直观地揭示了多声部音乐的本质：横向看，每一条颜色都是独立呼吸、有起有落的线条；纵向切一刀看，所有线条在同一瞬间的交汇构成了饱满和谐的和声与频谱层次。
+          </figcaption>
+        </figure>
+
+        <p>初学者最常犯的错误，就是把横向的旋律与纵向的和弦割裂成两件互不相干的事——先写一条单薄的旋律，再在下面机械地垫上整块死板的柱式和弦。而在真正优美的多声部作品中，纵向的每一个和弦其实都是多条横向旋律在某一时刻的温柔交汇，哪怕是一条看似低调的内声部合成器铺底或贝斯线条，单独抽出来聆听也应当具有顺畅自然的呼吸感。从第一章起就在脑海中建立这种纵横交织的立体视角，会让你在日后学习声部连接与编曲配器时少走无数弯路。</p>
+
+        <h2 id="sec-1-5"><span class="sec-num">1.5</span>实践：只用一个音写出一段音乐</h2>
+
+        <p>现在，让我们在还不涉及任何音阶、和弦理论之前，直接开始你的第一次音乐创作。很多新手在面对整排琴键时，会因为选择太多而陷入焦虑，总觉得旋律不好听是因为自己还没找到那个“神奇的音高”。为了彻底打破这种错觉，我们要做一个极端的减法实验：<strong>剥夺音高变化，只允许使用同一个音（例如中央 C），去写出一小段有律动、有起伏、有句读感的音乐。</strong></p>
+
+        <p>当你锁死音高之后，剩下的三个变量——<strong>时值的长短与留白、强度的轻重重音、发音的断连质感</strong>——就会瞬间被放大到聚光灯下。你会惊讶地发现，仅仅依靠疏密有致的节奏呼吸与轻重对比，一颗单音就已经足以讲出一个从试探、紧迫推进到果断收束的微型故事。</p>
+
+        <div class="widget-card" id="widget-one-note">
+          <div class="widget-header">
+            <div class="widget-title">
+              <span class="widget-tag">创作实验台</span>
+              单音律动与力度编排器（16 步 / 1 小节循环）
+            </div>
+            <div class="widget-controls">
+              <button class="btn primary" id="onenote-play" type="button">▶ 播放循环</button>
+              <button class="btn" id="onenote-preset" type="button">载入示范句</button>
+              <button class="btn" id="onenote-clear" type="button">清空</button>
+            </div>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0 0 0.5rem;">点击格子循环切换四种状态：<strong>休止（空白） → 轻音（弱试探） → 中音（常规推进） → 重音（朱砂色强拍焦点）</strong>。所有格子均锁定为同一个音高 C4。</p>
+
+          <div class="step-grid" id="onenote-grid"></div>
+
+          <div class="control-row">
+            <label>速度 (BPM) <input type="range" id="onenote-bpm" min="72" max="148" value="108" /> <code id="onenote-bpm-val">108 BPM</code></label>
+            <label>单音持续比例（断奏 ↔ 连奏） <input type="range" id="onenote-gate" min="20" max="95" value="55" /> <code id="onenote-gate-val">55%</code></label>
+          </div>
+        </div>
+
+        <div class="practice-box creation">
+          <div class="box-eyebrow">本章创作实践 · Practice 01</div>
+          <h3>用一颗单音完成四小节微型独白</h3>
+          <p>打开你的 DAW（或在 MIDI 键盘上随便选定一个白键），加载一轨钢琴、拨弦或合成器 Pluck 音色，将速度设为 100～116 BPM，严格只使用<strong>一个音高</strong>完成 4 小节片段：</p>
+          <ol>
+            <li><strong>第 1 小节（提出动机）：</strong>用 3～5 颗音符设计一个有明显长短对比和休止留白的节奏短句，切忌把拍子塞满。</li>
+            <li><strong>第 2 小节（确认与微变）：</strong>重复第 1 小节的骨架，只在小节末尾增加一颗轻巧的弱音，或改变最后一颗音的长短作为回应。</li>
+            <li><strong>第 3 小节（加密推进）：</strong>缩短音符间隔、提高敲击密度，并让力度由弱渐强（Crescendo），制造向前奔跑的紧迫感。</li>
+            <li><strong>第 4 小节（落点与呼吸）：</strong>在强拍上落下一颗干脆饱满的长音或重音，随后留出充足的空白，让听众的耳朵完成一次深呼吸。</li>
+          </ol>
+        </div>
+
+        <div class="summary-box">
+          <h3>本章创作要点总结</h3>
+          <ul>
+            <li><strong>四个底层旋钮：</strong>任何复杂的编曲最终都落实在音高、时值、强度与音色四个变量上；当一段音乐显得平淡时，不要只想着改音高，先检查时值呼吸与力度对比是否死板。</li>
+            <li><strong>三层镜头切换：</strong>用微观视角打磨单音质感，用中观视角塑造鲜明的动机动作，用宏观视角规划全曲的能量叙事。</li>
+            <li><strong>操纵听觉预期：</strong>没有重复就没有秩序，没有变化就没有信息；用重复建立听众的安全感，再用恰到好处的变化给予惊喜。</li>
+            <li><strong>纵横一体的织体观：</strong>音乐在横向上是时间的流动，在纵向上是声部与频率的交汇，好的纵向音响永远生长于顺畅的横向线条之中。</li>
+          </ul>
+        </div>
+
+        <nav class="chapter-pager">
+          <a class="pager-link" href="index.html">
+            <span class="dir">← 返回总览</span>
+            <span class="tit">导言与全书目录</span>
+          </a>
+          <a class="pager-link" href="chapter-02.html" style="text-align: right;">
+            <span class="dir">下一章 →</span>
+            <span class="tit">第 2 章　键盘与音高空间</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  
+  <script src="assets/audio.js"></script>
+  <script src="assets/labs.js"></script>
+  <script src="assets/chapter-01.js"></script>
+</body>
+</html>
