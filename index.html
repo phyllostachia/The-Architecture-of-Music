@@ -1,116 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《音乐的构造与表达》——从键盘与钢琴卷帘窗出发的数字音乐创作教程</title>
-  <link rel="stylesheet" href="assets/style.css" />
-  <script src="assets/app.js"></script>
-</head>
-<body>
-  <div class="book-layout">
-    <aside class="sidebar"><a href="index.html">返回目录</a></aside>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>《音乐的构造与表达》——从键盘与钢琴卷帘窗出发的数字音乐创作教程</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/app.js"></script>
+  </head>
+  <body>
+    <div class="book-layout">
+      <aside class="sidebar"><a href="index.html">返回目录</a></aside>
 
-    <main class="main-pane">
-      <article class="chapter-article">
-        <header class="chapter-header">
-          <div class="chapter-eyebrow">导言 · PREFACE &amp; CONTENTS</div>
-          <h1 class="chapter-title">音乐的构造与表达</h1>
-          <p class="chapter-lead">从键盘与钢琴卷帘窗出发的数字音乐创作教程</p>
-        </header>
+      <main class="main-pane">
+        <article class="chapter-article">
+          <header class="chapter-header">
+            <div class="chapter-eyebrow">导言 · PREFACE &amp; CONTENTS</div>
+            <h1 class="chapter-title">音乐的构造与表达</h1>
+            <p class="chapter-lead">从键盘与钢琴卷帘窗出发的数字音乐创作教程</p>
+          </header>
 
-        <div class="hero-quote">
-          当我心中有某种情绪、意象、思考，甚至一个完整的故事时，如何将它转化为一段具有审美价值的音乐？
-        </div>
+          <div class="hero-quote">
+            当我心中有某种情绪、意象、思考，甚至一个完整的故事时，如何将它转化为一段具有审美价值的音乐？
+          </div>
 
-        <p>这本书是为那些已经听过大量好音乐、拥有挑剔的审美直觉，却不甘心只做一名听众的人编写的。很多初学者在决定学习作曲或编曲时，往往会被两堵截然不同的高墙拦在门外：一堵是传统学院乐理中脱离听觉现场的名词与规则，读者背熟了音程与和弦的命名，面对空白工程却依然写不出四个小节流畅的句子；另一堵是数字音频软件中繁杂的参数、插件与混音教条，读者学会了无数工程技巧，做出来的声音却缺乏最基本的律动与声部呼吸。</p>
+          <p>
+            这本书是为那些已经听过大量好音乐、拥有挑剔的审美直觉，却不甘心只做一名听众的人编写的。很多初学者在决定学习作曲或编曲时，往往会被两堵截然不同的高墙拦在门外：一堵是传统学院乐理中脱离听觉现场的名词与规则，读者背熟了音程与和弦的命名，面对空白工程却依然写不出四个小节流畅的句子；另一堵是数字音频软件中繁杂的参数、插件与混音教条，读者学会了无数工程技巧，做出来的声音却缺乏最基本的律动与声部呼吸。
+          </p>
 
-        <p>本书试图拆掉这两堵墙，把传统乐理、和声与对位、键盘演奏训练以及现代数字音乐制作重新焊接在同一个核心问题上——我们究竟在操纵哪些声音变量，而这些变量又是如何一步步牵引听众的注意力、预期与情绪的。无论你钟情的是严谨绵密的古典室内乐、和声华丽且疾走感十足的日系动画与同人音乐、高密度咬字的 VOCALOID 作品，还是以循环和低频令人上瘾的电子音乐，它们在底层共享着同一套关于时间、音高、声部与叙事的构造法则。</p>
+          <p>
+            本书试图拆掉这两堵墙，把传统乐理、和声与对位、键盘演奏训练以及现代数字音乐制作重新焊接在同一个核心问题上——我们究竟在操纵哪些声音变量，而这些变量又是如何一步步牵引听众的注意力、预期与情绪的。无论你钟情的是严谨绵密的古典室内乐、和声华丽且疾走感十足的日系动画与同人音乐、高密度咬字的
+            VOCALOID
+            作品，还是以循环和低频令人上瘾的电子音乐，它们在底层共享着同一套关于时间、音高、声部与叙事的构造法则。
+          </p>
 
-        <h2><span class="sec-num">Ⅰ</span>三种互补的工作视图</h2>
+          <h2>
+            <span class="sec-num">Ⅰ</span>
+            三种互补的工作视图
+          </h2>
 
-        <p>在数字音乐时代，创作者不再只依赖单一的纸面乐谱思考。全书将<strong>MIDI 键盘</strong>、<strong>钢琴卷帘窗（Piano Roll）</strong>与<strong>五线谱</strong>并置为三种互补的音乐表示工具，让你在手部触感、空间几何与经典文献之间自由切换。</p>
+          <p>
+            在数字音乐时代，创作者不再只依赖单一的纸面乐谱思考。全书将
+            <strong>MIDI 键盘</strong>
+            、
+            <strong>钢琴卷帘窗（Piano Roll）</strong>
+            与
+            <strong>五线谱</strong>
+            并置为三种互补的音乐表示工具，让你在手部触感、空间几何与经典文献之间自由切换。
+          </p>
 
-        <table class="book-table">
-          <thead>
-            <tr>
-              <th style="width: 24%;">工具视图</th>
-              <th>在创作中的核心作用</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>MIDI 键盘</strong></td>
-              <td>将抽象的音高、和声与节奏转化为手指的物理距离与肌肉动作，用最短的路径验证脑海中的想法、寻找和弦并激发即兴。</td>
-            </tr>
-            <tr>
-              <td><strong>钢琴卷帘窗</strong></td>
-              <td>以精确的二维坐标直接呈现音符的音高、时值、微时值偏移、力度以及多声部之间的空间纹理，是现代编曲的主工作台。</td>
-            </tr>
-            <tr>
-              <td><strong>五线谱</strong></td>
-              <td>高效阅读经典作品与器乐分谱，在宏观尺度上迅速捕捉节拍分组、声部走向与调性结构。</td>
-            </tr>
-          </tbody>
-        </table>
+          <table class="book-table">
+            <thead>
+              <tr>
+                <th style="width: 24%">工具视图</th>
+                <th>在创作中的核心作用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>MIDI 键盘</strong></td>
+                <td>
+                  将抽象的音高、和声与节奏转化为手指的物理距离与肌肉动作，用最短的路径验证脑海中的想法、寻找和弦并激发即兴。
+                </td>
+              </tr>
+              <tr>
+                <td><strong>钢琴卷帘窗</strong></td>
+                <td>
+                  以精确的二维坐标直接呈现音符的音高、时值、微时值偏移、力度以及多声部之间的空间纹理，是现代编曲的主工作台。
+                </td>
+              </tr>
+              <tr>
+                <td><strong>五线谱</strong></td>
+                <td>高效阅读经典作品与器乐分谱，在宏观尺度上迅速捕捉节拍分组、声部走向与调性结构。</td>
+              </tr>
+            </tbody>
+          </table>
 
-        <p>你不需要具备深厚的钢琴童子功才能开始阅读本书。书中的键盘训练从不追求炫技式的机械跑动，它的唯一目的是服务于编曲与创作——让你逐步建立“听到就能弹、想到就能试、弹着就能写”的直觉反馈回路。</p>
+          <p>
+            你不需要具备深厚的钢琴童子功才能开始阅读本书。书中的键盘训练从不追求炫技式的机械跑动，它的唯一目的是服务于编曲与创作——让你逐步建立“听到就能弹、想到就能试、弹着就能写”的直觉反馈回路。
+          </p>
 
-        <h2><span class="sec-num">Ⅱ</span>第一篇：音乐的基本材料</h2>
+          <h2>
+            <span class="sec-num">Ⅱ</span>
+            第一篇：音乐的基本材料
+          </h2>
 
-        <p>第一篇的目标是认识创作者所能操纵的全部基础变量，在你的耳朵、眼睛与手指之间接通第一条神经通路。阅读每章时，请直接点击页面中的交互式示意图聆听声音的变化，并在你手边的 MIDI 键盘或 DAW 中亲手完成章末的练习。</p>
+          <p>
+            第一篇的目标是认识创作者所能操纵的全部基础变量，在你的耳朵、眼睛与手指之间接通第一条神经通路。阅读每章时，请直接点击页面中的交互式示意图聆听声音的变化，并在你手边的
+            MIDI 键盘或 DAW 中亲手完成章末的练习。
+          </p>
 
-        <div class="chapter-cards">
-          <a class="chapter-card" href="chapter-01.html">
-            <div class="card-meta">CHAPTER 01 · 声音、事件与预期</div>
-            <h3>第 1 章　声音如何成为音乐</h3>
-            <p>拆解音高、时值、强度与音色四个底层变量，理解声音如何聚合成事件与结构，探讨重复、变化与听觉预期如何赋予声音以叙事感，并只用一个音完成你的第一段音乐创作。</p>
-          </a>
+          <div class="chapter-cards">
+            <a class="chapter-card" href="chapter-01.html">
+              <div class="card-meta">CHAPTER 01 · 声音、事件与预期</div>
+              <h3>第 1 章　声音如何成为音乐</h3>
+              <p>
+                拆解音高、时值、强度与音色四个底层变量，理解声音如何聚合成事件与结构，探讨重复、变化与听觉预期如何赋予声音以叙事感，并只用一个音完成你的第一段音乐创作。
+              </p>
+            </a>
 
-          <a class="chapter-card" href="chapter-02.html">
-            <div class="card-meta">CHAPTER 02 · 几何、音程与触键</div>
-            <h3>第 2 章　键盘与音高空间</h3>
-            <p>认识十二平均律与黑白键的非对称几何路标，贯通音名、唱名与 MIDI 编号，用耳朵分辨音程的色彩与音区的重量，并在键盘上建立免看定位与自然重量的触键习惯。</p>
-          </a>
+            <a class="chapter-card" href="chapter-02.html">
+              <div class="card-meta">CHAPTER 02 · 几何、音程与触键</div>
+              <h3>第 2 章　键盘与音高空间</h3>
+              <p>
+                认识十二平均律与黑白键的非对称几何路标，贯通音名、唱名与 MIDI
+                编号，用耳朵分辨音程的色彩与音区的重量，并在键盘上建立免看定位与自然重量的触键习惯。
+              </p>
+            </a>
 
-          <a class="chapter-card" href="chapter-03.html">
-            <div class="card-meta">CHAPTER 03 · 脉冲、层级与记谱</div>
-            <h3>第 3 章　音乐的时间坐标</h3>
-            <p>从恒定的拍与速度出发，建立强弱拍的节拍层级，打通五线谱时值记号与钢琴卷帘窗网格之间的精确换算，学会把节拍器当作律动搭档并在键盘上稳定驾驭基础节奏型。</p>
-          </a>
-        </div>
+            <a class="chapter-card" href="chapter-03.html">
+              <div class="card-meta">CHAPTER 03 · 脉冲、层级与记谱</div>
+              <h3>第 3 章　音乐的时间坐标</h3>
+              <p>
+                从恒定的拍与速度出发，建立强弱拍的节拍层级，打通五线谱时值记号与钢琴卷帘窗网格之间的精确换算，学会把节拍器当作律动搭档并在键盘上稳定驾驭基础节奏型。
+              </p>
+            </a>
+          </div>
 
-        <h2><span class="sec-num">Ⅲ</span>第二篇：时间与律动</h2>
+          <h2>
+            <span class="sec-num">Ⅲ</span>
+            第二篇：时间与律动
+          </h2>
 
-        <p>节奏训练越早动手越划算，因为旋律、和声变换、低音乃至合成器滤波器的呼吸，背后都站着同一副时间骨架。第二篇从拍内细分与重心分组开始，带你拆开那些只响两秒钟就让人忍不住跟着点头的律动构造。</p>
+          <p>
+            节奏训练越早动手越划算，因为旋律、和声变换、低音乃至合成器滤波器的呼吸，背后都站着同一副时间骨架。第二篇从拍内细分与重心分组开始，带你拆开那些只响两秒钟就让人忍不住跟着点头的律动构造。
+          </p>
 
-        <div class="chapter-cards">
-          <a class="chapter-card" href="chapter-05.html">
-            <div class="card-meta">CHAPTER 05 · 细分、分组与骨架</div>
-            <h3>第 5 章　节奏的骨架</h3>
-            <p>看清细分密度怎样独立于 BPM 改变速度感，用身体分辨 3/4 与 6/8 及不对称拍子的重心差异，学会用四种重音手段、节奏动机与呼吸留白立起一副有弹性的时间框架，并在键盘上拆开双手的节奏层。</p>
-          </a>
+          <div class="chapter-cards">
+            <a class="chapter-card" href="chapter-05.html">
+              <div class="card-meta">CHAPTER 05 · 细分、分组与骨架</div>
+              <h3>第 5 章　节奏的骨架</h3>
+              <p>
+                看清细分密度怎样独立于 BPM 改变速度感，用身体分辨 3/4 与 6/8
+                及不对称拍子的重心差异，学会用四种重音手段、节奏动机与呼吸留白立起一副有弹性的时间框架，并在键盘上拆开双手的节奏层。
+              </p>
+            </a>
 
-          <a class="chapter-card" href="chapter-06.html">
-            <div class="card-meta">CHAPTER 06 · 切分、摇摆与微时值</div>
-            <h3>第 6 章　律动的产生</h3>
-            <p>在稳固的拍点参照上制造反拍、切分、抢拍与延迟的拉扯，跨过小节线组织长呼吸的句型，亲手拧动 Swing 比例、毫秒级微时值偏移、力度起伏与音长切口，用完全相同的一组音符捏出四种截然不同的律动。</p>
-          </a>
-        </div>
+            <a class="chapter-card" href="chapter-06.html">
+              <div class="card-meta">CHAPTER 06 · 切分、摇摆与微时值</div>
+              <h3>第 6 章　律动的产生</h3>
+              <p>
+                在稳固的拍点参照上制造反拍、切分、抢拍与延迟的拉扯，跨过小节线组织长呼吸的句型，亲手拧动 Swing
+                比例、毫秒级微时值偏移、力度起伏与音长切口，用完全相同的一组音符捏出四种截然不同的律动。
+              </p>
+            </a>
+          </div>
 
-        <blockquote>
-          <p>乐理提供词汇，作曲提供句法，编曲赋予声音以形体，而创作者决定究竟有什么话值得说。</p>
-        </blockquote>
+          <blockquote>
+            <p>乐理提供词汇，作曲提供句法，编曲赋予声音以形体，而创作者决定究竟有什么话值得说。</p>
+          </blockquote>
 
-        <nav class="chapter-pager">
-          <span></span>
-          <a class="pager-link" href="chapter-01.html" style="text-align: right;">
-            <span class="dir">开始阅读 →</span>
-            <span class="tit">第 1 章　声音如何成为音乐</span>
-          </a>
-        </nav>
-      </article>
-    </main>
-  </div>
-</body>
+          <nav class="chapter-pager">
+            <span></span>
+            <a class="pager-link" href="chapter-01.html" style="text-align: right">
+              <span class="dir">开始阅读 →</span>
+              <span class="tit">第 1 章　声音如何成为音乐</span>
+            </a>
+          </nav>
+        </article>
+      </main>
+    </div>
+  </body>
 </html>

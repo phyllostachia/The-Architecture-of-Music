@@ -1,285 +1,593 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>第 2 章 键盘与音高空间 · 《音乐的构造与表达》</title>
-  <link rel="stylesheet" href="assets/style.css" />
-  <script src="assets/app.js"></script>
-  <link rel="stylesheet" href="assets/chapter-02.css" />
-</head>
-<body>
-  <div class="book-layout">
-    <aside class="sidebar"><a href="index.html">返回目录</a></aside>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第 2 章 键盘与音高空间 · 《音乐的构造与表达》</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/app.js"></script>
+    <link rel="stylesheet" href="assets/chapter-02.css" />
+  </head>
+  <body>
+    <div class="book-layout">
+      <aside class="sidebar"><a href="index.html">返回目录</a></aside>
 
-    <main class="main-pane">
-      <article class="chapter-article">
-        <header class="chapter-header">
-          <div class="chapter-eyebrow">第一篇 · 第 2 章</div>
-          <h1 class="chapter-title">键盘与音高空间</h1>
-          <p class="chapter-lead">自然界的声音频率原本像斜坡一样连续滑动，人类为了在音高维度上建造多声部建筑，将这段斜坡切削成了十二级均匀循环的台阶，而钢琴键盘与钢琴卷帘窗正是这片音高空间最直观的地图。</p>
-        </header>
+      <main class="main-pane">
+        <article class="chapter-article">
+          <header class="chapter-header">
+            <div class="chapter-eyebrow">第一篇 · 第 2 章</div>
+            <h1 class="chapter-title">键盘与音高空间</h1>
+            <p class="chapter-lead">
+              在上一章最后的练习里，我们固定了音高，只依靠节奏与强弱来组织声音。从这一章开始，我们把音高放开。一旦音高开始起伏变化，音乐就有了旋律线条、明亮或暗淡的色彩，以及多个声部同时发声时的和谐与紧张。
+            </p>
+          </header>
 
-        <p>在上一章的单音练习里，我们故意锁死了音高，只凭时间与力度就制造出了鲜活的音乐姿态。现在我们要解锁音高这个最迷人的维度——一旦音高开始起伏，音乐就拥有了歌唱的线条、明亮或幽暗的调性色彩，以及多个声音交织时的澄澈与紧张。</p>
+          <p>
+            在数字音频软件里，我们可以完全用鼠标在钢琴卷帘窗里点击输入音符。卷帘窗很直观，适合做精细的编辑和修改，但如果只用鼠标写音符，所有的操作都是靠眼睛逐格点出来的，身体很难直接感受到两个音之间隔了多远，也很难体会几个音同时按下时手上的位置关系。
+          </p>
 
-        <p>很多没有学过乐器的数字音乐初学者习惯完全用鼠标在钢琴卷帘窗里“画”音符，这种做法虽然门槛极低，却隐藏着一个致命的隐患：鼠标点击是纯视觉的离散操作，你的身体感觉不到两个音之间跨过了多远的距离，也体会不到三个音同时按下时手掌张开的张力。无论你的主攻方向是管弦配乐、VOCALOID 还是电子舞曲，在桌面上摆一台哪怕只有 37 键或 49 键的 MIDI 键盘，让手指与耳朵同步认识音高空间，都是通往自由编曲最短的捷径。</p>
+          <p>
+            如果在桌面上放一台 MIDI 键盘——哪怕只有 37 键或 49
+            键——情况就会很不一样。手指按下琴键，耳朵立刻听到音高，眼睛同时看到琴键之间的距离。把听觉、视觉和手上的动作连在一起，验证旋律想法、寻找和弦或者随手即兴都会快得多。这一章我们就借助键盘和钢琴卷帘窗，认识现代音乐是如何组织音高空间的。
+          </p>
 
-        <h2 id="sec-2-1"><span class="sec-num">2.1</span>八度、十二平均律、半音与全音</h2>
+          <h2 id="sec-2-1">
+            <span class="sec-num">2.1</span>
+            八度、十二平均律、半音与全音
+          </h2>
 
-        <p>人类听觉有一个奇妙的生理特性：当一个声音的振动频率恰好翻倍——比如从每秒振动 220 次（220 Hz）升到 440 Hz，再升到 880 Hz——我们的耳朵不会把它们当成三个陌生的音，而会觉得它们是“同一个音在更高的楼层再次出现”，彼此融合得几乎像一个声音。这种频率成 <code>1 : 2</code> 比例的距离，就是音乐中最根本的周期单位——<strong>八度（Octave）</strong>。</p>
+          <p>
+            第一章提到，音高取决于声音振动的频率。人耳在听音高时有一个很特别的现象：当一个声音的频率恰好翻倍——比如从 220
+            Hz 升到 440 Hz，再升到 880
+            Hz——我们不会觉得听到了三个毫无关系的音，而会觉得它们是“同一个音在更高的位置重复出现”。同时弹响两个频率成
+            <code>1 : 2</code>
+            比例的音，它们会融合得非常紧密，听起来几乎像同一个声音。这种频率翻倍的距离，就是音高空间里最基本的循环周期，称为
+            <strong>八度（Octave）</strong>
+            。
+          </p>
 
-        <p>既然每翻一倍就回到起点，接下来的问题就是如何在一个八度内部划分台阶。在现代键盘乐器与所有数字音频软件默认采用的<strong>十二平均律（12-Tone Equal Temperament）</strong>中，人们把一个八度严格按等比数列切分成 <strong>12 份完全均等的距离</strong>，每相邻两级台阶之间的频率比都是 2<sup>1/12</sup>（约 1.05946）。这套体系之所以能够统治现代音乐，是因为它赋予了创作者彻底的移调自由——无论你从哪一级台阶出发，向上走相同步数所得到的音高关系都完全一致，在古典浪漫主义的远关系转调与日系流行音乐频繁的副歌升调中，这种均匀性发挥着不可替代的作用。</p>
+          <p>
+            自然界里的频率原本是连续变化的，就像拉动滑音一样没有固定的台阶。但如果要让不同乐器在一起演奏旋律与和声，就需要在一个八度内部划分出固定的音高位置。现代键盘乐器与所有数字音乐软件默认采用的划分方式，叫做
+            <strong>十二平均律（12-Tone Equal Temperament）</strong>
+            。
+          </p>
 
-        <p>在这十二级均匀台阶上，<strong>任意相邻两个琴键（无论黑白）之间的最小距离叫做一个半音（Semitone）</strong>，而在钢琴卷帘窗里，它就对应着紧挨着的上下两行网格；<strong>两个半音合起来的距离叫做一个全音（Whole Tone）</strong>，中间必定隔着一个琴键（或一行网格）。把“数白键”的习惯彻底改成“数半音格数”，是你在键盘与卷帘窗之间建立精确空间感的第一步。</p>
+          <p>
+            十二平均律的做法，是把一个八度按等比关系均匀分成
+            <strong>12 份</strong>
+            ，每往上一格，频率就乘上相同的倍数（2
+            <sup>1/12</sup>
+            ，约等于 1.05946），走满 12
+            格频率正好翻倍。因为每一格之间的比例完全相等，无论从哪一个音出发，只要按相同的格数往上走，得到的旋律轮廓与和弦关系都一模一样。这给转调和移调带来了极大的便利，无论是古典音乐里跨度很大的转调，还是流行歌曲在最后一段副歌整体升高一两个半音，都可以直接在同一套键盘上完成。
+          </p>
 
-        <h2 id="sec-2-2"><span class="sec-num">2.2</span>键盘的几何结构：为什么黑白键不对称</h2>
+          <p>
+            在这 12 级均匀的音高台阶上，
+            <strong>相邻两个音之间的最小距离叫做一个半音（Semitone）</strong>
+            。在键盘上，它对应任意紧挨着的两个琴键（不分白键黑键）；在钢琴卷帘窗里，它对应紧挨着的上下两行网格。
+            <strong>两个半音加在一起的距离叫做一个全音（Whole Tone）</strong>
+            ，中间总是隔着一个琴键（或一行网格）。判断音高距离时，养成直接“数半音格数”的习惯，比单纯数白键要准确得多。
+          </p>
 
-        <p>初学者第一次低头看钢琴键盘时，常常会困惑：既然十二平均律的十二个半音在物理比例上完全平等，为什么不把键盘直接做成十二个一模一样的白色长条，反而要分成七个白键和五个凸起的黑键？</p>
+          <h2 id="sec-2-2">
+            <span class="sec-num">2.2</span>
+            键盘的几何结构
+          </h2>
 
-        <p>试想一下，如果八十八个琴键真的长得完全一样，没有任何高低起伏和分组间隙，不仅你的眼睛在扫视时会瞬间迷失方向，你的手指在盲弹时更是找不到任何触觉参照物。现代键盘将五个音抬高做成黑键，并按照<strong>“两黑键一组、三黑键一组”</strong>交替排列，本质上是一套极其高明的人体工学路标：只要你的指腹轻轻摸到<strong>两个黑键的左侧，下面那个白键永远是 C</strong>；只要摸到<strong>三个黑键的左侧，下面那个白键永远是 F</strong>。</p>
+          <p>
+            第一次观察钢琴键盘时，很容易产生一个疑问：既然十二平均律里的十二个半音是完全均等的，为什么键盘不直接做成十二个一模一样的琴键，像钢琴卷帘窗那样整齐排列，而要分成七个白键和五个凸起的黑键？
+          </p>
 
-        <figure class="figure-card">
-          <svg class="diagram-svg" viewBox="0 0 680 185" aria-label="键盘几何结构与半音分布图">
-            <!-- 12平均律顶层均匀标尺 -->
-            <text x="16" y="24" font-size="11.5" font-weight="600" fill="var(--voice-1)">卷帘窗视角：12 个完全均等的半音格</text>
-            <g transform="translate(16, 34)">
-              <rect x="0"   y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="46"  y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
-              <rect x="92"  y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="138" y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
-              <rect x="184" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="230" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="276" y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
-              <rect x="322" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="368" y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
-              <rect x="414" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="460" y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
-              <rect x="506" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="552" y="0" width="46" height="24" fill="var(--accent-soft)" stroke="var(--voice-2)" />
+          <p>
+            这种排列一方面源于西方音乐历史上先确定了七个自然音级（如 C
+            大调的七个音），后来才逐步补齐中间的五个半音；另一方面，它在演奏上其实非常实用。假如几十个琴键长得完全一样，没有任何高低起伏和分组空隙，眼睛扫过去会立刻迷失位置，手指不看键盘时更是摸不到任何参照。
+          </p>
 
-              <text x="23"  y="16" font-size="10" text-anchor="middle" class="mono-text">0(C)</text>
-              <text x="69"  y="16" font-size="10" text-anchor="middle" class="mono-text">1</text>
-              <text x="115" y="16" font-size="10" text-anchor="middle" class="mono-text">2(D)</text>
-              <text x="161" y="16" font-size="10" text-anchor="middle" class="mono-text">3</text>
-              <text x="207" y="16" font-size="10" text-anchor="middle" class="mono-text">4(E)</text>
-              <text x="253" y="16" font-size="10" text-anchor="middle" class="mono-text">5(F)</text>
-              <text x="299" y="16" font-size="10" text-anchor="middle" class="mono-text">6</text>
-              <text x="345" y="16" font-size="10" text-anchor="middle" class="mono-text">7(G)</text>
-              <text x="391" y="16" font-size="10" text-anchor="middle" class="mono-text">8</text>
-              <text x="437" y="16" font-size="10" text-anchor="middle" class="mono-text">9(A)</text>
-              <text x="483" y="16" font-size="10" text-anchor="middle" class="mono-text">10</text>
-              <text x="529" y="16" font-size="10" text-anchor="middle" class="mono-text">11(B)</text>
-              <text x="575" y="16" font-size="10" text-anchor="middle" class="mono-text" fill="var(--voice-2)">12(C)</text>
-            </g>
+          <p>
+            把其中五个音抬高做成黑键，并按照
+            <strong>“两个黑键一组、三个黑键一组”</strong>
+            交替排列，键盘上就有了清楚的路标：
+            <strong>每组“两黑键”左边的那个白键，永远是 C；每组“三黑键”左边的那个白键，永远是 F。</strong>
+            靠着这两处路标，眼睛看一眼、或者手指轻轻摸一下黑键的凸起，就能立刻确定自己在键盘上的位置。
+          </p>
 
-            <!-- 特别警示：E-F 与 B-C 天然半音 -->
-            <text x="16" y="88" font-size="11.5" font-weight="600" fill="var(--voice-2)">关键几何特征：没有黑键隔开的两处白键天然半音</text>
-            <g transform="translate(16, 100)">
-              <!-- 8 个白键 -->
-              <rect x="0"   y="0" width="74" height="72" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="74"  y="0" width="74" height="72" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="148" y="0" width="74" height="72" fill="var(--accent-soft)" stroke="var(--voice-2)" />
-              <rect x="222" y="0" width="74" height="72" fill="var(--accent-soft)" stroke="var(--voice-2)" />
-              <rect x="296" y="0" width="74" height="72" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="370" y="0" width="74" height="72" fill="var(--key-white)" stroke="var(--border-strong)" />
-              <rect x="444" y="0" width="74" height="72" fill="var(--accent-soft)" stroke="var(--voice-2)" />
-              <rect x="518" y="0" width="74" height="72" fill="var(--accent-soft)" stroke="var(--voice-2)" />
+          <figure class="figure-card">
+            <svg class="diagram-svg" viewBox="0 0 680 185" aria-label="键盘几何结构与半音分布图">
+              <!-- 12平均律顶层均匀标尺 -->
+              <text x="16" y="24" font-size="11.5" font-weight="600" fill="var(--voice-1)">
+                卷帘窗视角：一个八度内的 12 个均等半音格
+              </text>
+              <g transform="translate(16, 34)">
+                <rect x="0" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="46" y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+                <rect x="92" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="138" y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+                <rect x="184" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="230" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="276" y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+                <rect x="322" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="368" y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+                <rect x="414" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="460" y="0" width="46" height="24" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+                <rect x="506" y="0" width="46" height="24" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="552" y="0" width="46" height="24" fill="var(--accent-soft)" stroke="var(--voice-2)" />
 
-              <!-- 5 个黑键（2黑 + 3黑） -->
-              <rect x="51"  y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
-              <rect x="127" y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
-              <rect x="273" y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
-              <rect x="348" y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
-              <rect x="423" y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
+                <text x="23" y="16" font-size="10" text-anchor="middle" class="mono-text">0(C)</text>
+                <text x="69" y="16" font-size="10" text-anchor="middle" class="mono-text">1</text>
+                <text x="115" y="16" font-size="10" text-anchor="middle" class="mono-text">2(D)</text>
+                <text x="161" y="16" font-size="10" text-anchor="middle" class="mono-text">3</text>
+                <text x="207" y="16" font-size="10" text-anchor="middle" class="mono-text">4(E)</text>
+                <text x="253" y="16" font-size="10" text-anchor="middle" class="mono-text">5(F)</text>
+                <text x="299" y="16" font-size="10" text-anchor="middle" class="mono-text">6</text>
+                <text x="345" y="16" font-size="10" text-anchor="middle" class="mono-text">7(G)</text>
+                <text x="391" y="16" font-size="10" text-anchor="middle" class="mono-text">8</text>
+                <text x="437" y="16" font-size="10" text-anchor="middle" class="mono-text">9(A)</text>
+                <text x="483" y="16" font-size="10" text-anchor="middle" class="mono-text">10</text>
+                <text x="529" y="16" font-size="10" text-anchor="middle" class="mono-text">11(B)</text>
+                <text x="575" y="16" font-size="10" text-anchor="middle" class="mono-text" fill="var(--voice-2)">
+                  12(C)
+                </text>
+              </g>
 
-              <!-- 白键标注 -->
-              <text x="37"  y="62" font-size="12" font-weight="600" text-anchor="middle">C</text>
-              <text x="111" y="62" font-size="12" font-weight="600" text-anchor="middle">D</text>
-              <text x="185" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="var(--voice-2)">E</text>
-              <text x="259" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="var(--voice-2)">F</text>
-              <text x="333" y="62" font-size="12" font-weight="600" text-anchor="middle">G</text>
-              <text x="407" y="62" font-size="12" font-weight="600" text-anchor="middle">A</text>
-              <text x="481" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="var(--voice-2)">B</text>
-              <text x="555" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="var(--voice-2)">C</text>
+              <!-- E-F 与 B-C 天然半音 -->
+              <text x="16" y="88" font-size="11.5" font-weight="600" fill="var(--voice-2)">
+                键盘视角：注意两处中间没有黑键的相邻白键（E–F 与 B–C）
+              </text>
+              <g transform="translate(16, 100)">
+                <!-- 8 个白键 -->
+                <rect x="0" y="0" width="74" height="72" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="74" y="0" width="74" height="72" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="148" y="0" width="74" height="72" fill="var(--accent-soft)" stroke="var(--voice-2)" />
+                <rect x="222" y="0" width="74" height="72" fill="var(--accent-soft)" stroke="var(--voice-2)" />
+                <rect x="296" y="0" width="74" height="72" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="370" y="0" width="74" height="72" fill="var(--key-white)" stroke="var(--border-strong)" />
+                <rect x="444" y="0" width="74" height="72" fill="var(--accent-soft)" stroke="var(--voice-2)" />
+                <rect x="518" y="0" width="74" height="72" fill="var(--accent-soft)" stroke="var(--voice-2)" />
 
-              <!-- 半音箭头标记 -->
-              <text x="222" y="26" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--voice-2)">半音</text>
-              <text x="518" y="26" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--voice-2)">半音</text>
-            </g>
-          </svg>
-          <figcaption class="figure-caption">
-            <strong>图 2-1　均等半音与非对称黑白键的对应。</strong>务必记住两处没有黑键隔开的紧邻白键：<strong>E–F</strong> 与 <strong>B–C</strong> 本身就是半音关系，其余相邻白键之间因为夹着一个黑键，都是全音关系。
-          </figcaption>
-        </figure>
+                <!-- 5 个黑键（2黑 + 3黑） -->
+                <rect x="51" y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
+                <rect x="127" y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
+                <rect x="273" y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
+                <rect x="348" y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
+                <rect x="423" y="0" width="44" height="44" rx="2" fill="var(--key-black)" />
 
-        <h2 id="sec-2-3"><span class="sec-num">2.3</span>音名、唱名与 MIDI 编号：三套坐标系</h2>
+                <!-- 白键标注 -->
+                <text x="37" y="62" font-size="12" font-weight="600" text-anchor="middle">C</text>
+                <text x="111" y="62" font-size="12" font-weight="600" text-anchor="middle">D</text>
+                <text x="185" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="var(--voice-2)">
+                  E
+                </text>
+                <text x="259" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="var(--voice-2)">
+                  F
+                </text>
+                <text x="333" y="62" font-size="12" font-weight="600" text-anchor="middle">G</text>
+                <text x="407" y="62" font-size="12" font-weight="600" text-anchor="middle">A</text>
+                <text x="481" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="var(--voice-2)">
+                  B
+                </text>
+                <text x="555" y="62" font-size="12" font-weight="700" text-anchor="middle" fill="var(--voice-2)">
+                  C
+                </text>
 
-        <p>在实际编曲与同行交流中，同一个音高会同时穿着三套不同的衣服出现，创作者必须像熟练换算公制与英制单位一样在它们之间瞬间反应。</p>
+                <!-- 半音箭头标记 -->
+                <text x="222" y="26" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--voice-2)">
+                  半音
+                </text>
+                <text x="518" y="26" font-size="10.5" font-weight="700" text-anchor="middle" fill="var(--voice-2)">
+                  半音
+                </text>
+              </g>
+            </svg>
+            <figcaption class="figure-caption">
+              <strong>图 2-1　十二个均等半音与黑白键的对应关系。</strong>
+              一个八度有 7 个白键和 5 个黑键，其中
+              <strong>E–F</strong>
+              与
+              <strong>B–C</strong>
+              中间没有黑键隔开，本身就是半音关系；其余相邻白键中间都夹着一个黑键，因此相差一个全音。
+            </figcaption>
+          </figure>
 
-        <p>第一套是绝对固定的<strong>音名（Pitch Names）</strong>，用拉丁字母 <code>C、D、E、F、G、A、B</code> 命名七个白键，配合升号 <code>♯</code>（升高半音）与降号 <code>♭</code>（降低半音）命名黑键——例如 C 与 D 之间的黑键既可以叫 <code>C♯</code> 也可以叫 <code>D♭</code>，它们在十二平均律键盘上是同一个物理按键（称为<strong>等音</strong>）。为了区分不同八度的同名音，现代音乐普遍采用科学音高记号，每逢 C 音开启新的一组数字：钢琴正中央附近的 C 记作 <strong>C4（中央 C）</strong>，它上方的 A4 就是国际标准音 440 Hz（注意部分欧系 DAW 如 Cubase 或某些采样器会将中央 C 显示为 C3，但背后的物理频率与 MIDI 编号完全不变）。</p>
+          <h2 id="sec-2-3">
+            <span class="sec-num">2.3</span>
+            音名、唱名与 MIDI 编号
+          </h2>
 
-        <p>第二套是描述音乐内部角色关系的<strong>唱名（Solfege）</strong>，即我们熟悉的 <code>Do、Re、Mi、Fa、Sol、La、Si</code>。在数字音乐创作与扒谱中，我强烈建议你养成<strong>首调唱名思维</strong>——不论歌曲在什么调上，都把当前调的主音唱作 <code>Do</code>。音名告诉你的手指“按哪一个物理琴键”，而首调唱名告诉你的耳朵“这个音在旋律与和声里承担什么情绪色彩”，两者各司其职，缺一不可。</p>
+          <p>在日常创作和软件操作中，我们通常会用到三套标记音高的方法，它们各自解决不同的问题。</p>
 
-        <p>第三套是计算机底层的<strong>MIDI 音符编号（MIDI Note Number）</strong>，用 <code>0～127</code> 的整数直接给半音台阶编号。在这套最纯粹的数学坐标里，<strong>中央 C（C4）永远是 60</strong>，每向上移动一个半音加 1（<code>C♯4 = 61</code>，<code>D4 = 62</code>……<code>A4 = 69</code>），每升高一个八度恰好加 12（<code>C5 = 72</code>，<code>C3 = 48</code>）。当你在合成器里设置键盘跟踪、在采样器里映射鼓组键位，或者编写自动化脚本时，MIDI 编号是最不会产生歧义的通用语言。</p>
+          <p>
+            第一套是
+            <strong>音名（Pitch Names）</strong>
+            ，用拉丁字母
+            <code>C、D、E、F、G、A、B</code>
+            固定表示七个白键。黑键则通过在相邻白键音名上加升号
+            <code>♯</code>
+            （升高半音）或降号
+            <code>♭</code>
+            （降低半音）来表示。比如 C 和 D 中间的那个黑键，既可以记作
+            <code>C♯</code>
+            ，也可以记作
+            <code>D♭</code>
+            ；这种写法不同但实际音高相同的情况叫做
+            <strong>等音</strong>
+            。为了区分不同八度的同名音，通常每从 C 开始就进入新的一组数字编号：钢琴正中间附近的 C 记为
+            <strong>C4（中央 C）</strong>
+            ，它上方的 A4 就是国际标准音 440 Hz。需要留意的是，一部分 DAW（如 Cubase 默认设置）和采样器会把中央 C 显示为
+            <code>C3</code>
+            ，这只是组号习惯差了 1，实际的频率和 MIDI 编号并没有变。
+          </p>
 
-        <div class="widget-card" id="widget-keyboard">
-          <div class="widget-header">
-            <div class="widget-title">
-              <span class="widget-tag">可演奏键盘</span>
-              两八度音高空间与音程试听台（C3 – C5）
+          <p>
+            第二套是
+            <strong>唱名（Solfege）</strong>
+            ，也就是熟悉的
+            <code>Do、Re、Mi、Fa、Sol、La、Si</code>
+            。唱名有固定唱名和首调唱名两种用法。对于作曲、编曲和扒谱来说，我更建议养成
+            <strong>首调唱名</strong>
+            的习惯：不管乐曲处在什么调上，都把当前调的中心音（主音）唱成
+            <code>Do</code>
+            。这样做的好处很直接——音名负责告诉手指“该按哪一个琴键”，而首调唱名负责告诉耳朵“这个音在调里处于什么位置、带有怎样的倾向与色彩”。
+          </p>
+
+          <p>
+            第三套是数字音乐底层的
+            <strong>MIDI 编号（MIDI Note Number）</strong>
+            。它直接用
+            <code>0～127</code>
+            的整数给半音编号：
+            <strong>中央 C（C4）固定是 60</strong>
+            ，每往上一个半音加 1（
+            <code>C♯4 = 61</code>
+            ，
+            <code>D4 = 62</code>
+            ……
+            <code>A4 = 69</code>
+            ），每升高一个八度正好加 12（
+            <code>C5 = 72</code>
+            ，
+            <code>C3 = 48</code>
+            ）。在采样器里分配鼓组键位、在合成器里设置参数随音高变化的范围，或者核对不同软件里的中央 C 位置时，MIDI
+            编号最明确，不会产生任何歧义。
+          </p>
+
+          <div class="widget-card" id="widget-keyboard">
+            <div class="widget-header">
+              <div class="widget-title">
+                <span class="widget-tag">可演奏键盘</span>
+                两八度音高空间与音程试听台（C3 – C5）
+              </div>
+              <div class="widget-controls">
+                <button class="btn" id="kb-mode-single" type="button">单音探索</button>
+                <button class="btn active" id="kb-mode-interval" type="button">双音音程锁定 (以首音为基准)</button>
+              </div>
             </div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0 0 0.65rem">
+              点击任意白键或黑键发声，观察下方读数条中音名、MIDI
+              编号与频率的对应关系。在“双音音程锁定”模式下，先后点击两个琴键即可同时听见这两个音构成的音程，并查看它们相差多少个半音。
+            </p>
+
+            <svg
+              class="diagram-svg piano-svg"
+              id="kb-svg"
+              viewBox="0 0 700 170"
+              aria-label="可演奏交互式两八度键盘"
+            ></svg>
+
+            <div class="readout-strip" id="kb-readout">
+              <div class="readout-item">
+                <span class="lbl">音名:</span>
+                <strong id="ro-name">C4</strong>
+              </div>
+              <div class="readout-item">
+                <span class="lbl">MIDI 编号:</span>
+                <strong id="ro-midi">60</strong>
+              </div>
+              <div class="readout-item">
+                <span class="lbl">频率:</span>
+                <strong id="ro-freq">261.6 Hz</strong>
+              </div>
+              <div class="readout-item">
+                <span class="lbl">相对距离:</span>
+                <strong id="ro-interval">点击任意两个键测量音程</strong>
+              </div>
+            </div>
+          </div>
+
+          <h2 id="sec-2-4">
+            <span class="sec-num">2.4</span>
+            音程的距离与听觉性质
+          </h2>
+
+          <p>
+            两个音高之间的距离叫做
+            <strong>音程（Interval）</strong>
+            。如果两个音一前一后响起，称为旋律音程，它决定了旋律线条是平稳级进还是大幅跳动；如果两个音同时响起，称为和声音程，它是构成和弦与多声部音响最基本的单位。
+          </p>
+
+          <p>
+            学习音程时，不必一开始就陷在复杂的度数计算里。对创作者来说，更重要的是把每一种半音距离和它实际的
+            <strong>听觉感受</strong>
+            对应起来——听一听两个音合在一起是彼此融洽（协和），还是互相碰撞摩擦（不协和），色调偏明亮还是偏暗淡。
+          </p>
+
+          <table class="book-table">
+            <thead>
+              <tr>
+                <th style="width: 15%">半音步数</th>
+                <th style="width: 20%">音程名称</th>
+                <th style="width: 22%">以 C 为起点的例子</th>
+                <th>听觉性质与常用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>0 / 12</code></td>
+                <td>纯一度 / 纯八度</td>
+                <td>C – C</td>
+                <td>
+                  <strong>高度融合：</strong>
+                  两个音几乎合为一体。八度叠奏常用来加厚旋律或低音线条，不会改变原有的和声色彩。
+                </td>
+              </tr>
+              <tr>
+                <td><code>1 / 2</code></td>
+                <td>小二度 / 大二度</td>
+                <td>C – D♭ / C – D</td>
+                <td>
+                  <strong>紧密与碰撞：</strong>
+                  先后弹奏时是旋律中最连贯的级进；同时按下时因为频率很接近，会产生明显的摩擦感。小二度尖锐紧绷；大二度摩擦较温和，放进钢琴或流行和弦里能增加密集、通透的色彩。
+                </td>
+              </tr>
+              <tr>
+                <td><code>3 / 4</code></td>
+                <td>小三度 / 大三度</td>
+                <td>C – E♭ / C – E</td>
+                <td>
+                  <strong>决定明暗冷暖：</strong>
+                  悦耳而色彩鲜明的协和音程。小三度偏柔和、内敛，略带忧郁；大三度偏明亮、温暖、舒展。大小调和弦的基本性格主要就由它们决定。
+                </td>
+              </tr>
+              <tr>
+                <td><code>5 / 7</code></td>
+                <td>纯四度 / 纯五度</td>
+                <td>C – F / C – G</td>
+                <td>
+                  <strong>开阔、稳定：</strong>
+                  融合度高，本身没有明显的大小调冷暖倾向。纯五度听感扎实稳固，常用于低音支撑和电吉他的强力和弦（Power
+                  Chord）；纯四度干净空旷，在五声音阶旋律与现代和声中都很常见。
+                </td>
+              </tr>
+              <tr>
+                <td><code>6</code></td>
+                <td>三全音（增四/减五）</td>
+                <td>C – F♯</td>
+                <td>
+                  <strong>不稳定与悬置：</strong>
+                  恰好把一个八度对半平分。听感紧绷、悬而未决，让人期待它继续向内收缩或向外打开，是和声里制造紧张感与推动解决的重要来源。
+                </td>
+              </tr>
+              <tr>
+                <td><code>8 / 9</code></td>
+                <td>小六度 / 大六度</td>
+                <td>C – A♭ / C – A</td>
+                <td>
+                  <strong>舒展而富于歌唱性：</strong>
+                  可以看作三度音程的转位，既保留了三度的冷暖色彩，又把两个声部的空间拉开了，用在双声部人声或弦乐伴奏里非常动听。
+                </td>
+              </tr>
+              <tr>
+                <td><code>10 / 11</code></td>
+                <td>小七度 / 大七度</td>
+                <td>C – B♭ / C – B</td>
+                <td>
+                  <strong>温和流动与清亮张力：</strong>
+                  属于不协和音程，但在现代音乐中极为常用。小七度相对松弛，带有自然的流动感；大七度只差半音就到八度，单独同时弹奏比较尖锐，放进多音和弦里则会显得清亮、柔和，常见于爵士乐与日系流行音乐。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="widget-card">
+            <div class="widget-header">
+              <div class="widget-title">
+                <span class="widget-tag">听一听</span>
+                以 C4 为起点的十二种音程试听
+              </div>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0">
+              点击下方按钮时，上方的键盘会同步标出对应的两个琴键，并先依次奏响旋律音程、再同时奏响和声音程。建议成对比较：比如对比
+              <strong>小三度与大三度</strong>
+              的明暗差别，对比
+              <strong>纯五度与三全音</strong>
+              的稳定度差别，对比
+              <strong>小七度与大七度</strong>
+              的紧张度差别。
+            </p>
+            <div class="interval-grid" id="interval-btns"></div>
+          </div>
+
+          <h2 id="sec-2-5">
+            <span class="sec-num">2.5</span>
+            音区对听感的影响
+          </h2>
+
+          <p>
+            同样是一个大三度
+            <code>C – E</code>
+            （相差 4 个半音），在中央 C 附近弹奏
+            <code>C4 – E4</code>
+            时听起来温暖清楚；但如果保持同样的音程关系，整体往下移两个八度去弹
+            <code>C2 – E2</code>
+            ，听到的就会是一团浑浊沉闷的嗡嗡声。写多声部音乐时，有时和弦本身并没有写错，整段音响却显得发闷、糊在一起，原因往往就在
+            <strong>音区（Register）</strong>
+            的选择上。
+          </p>
+
+          <p>
+            低音的振动频率低，泛音又密集地集中在人耳很敏感的中低频段。两个距离较近的低音同时响起时，它们的基频与低次泛音会挤在一起互相干扰，听感就变得浑浊。往高音区走，音与音之间的频率差拉大，即使排得很密也能听清每一个音，但声音的厚重感也会随之减轻，变得单薄清脆。
+          </p>
+
+          <p>
+            因此，在给多个声部安排音高位置时，有一条很实用的经验原则——
+            <strong>“下疏上密”</strong>
+            ：在低音区（大致在
+            <code>C3</code>
+            以下）尽量保持开阔，多用单音低音，或者纯八度、纯五度这样宽而稳定的音程来打底；把决定和声色彩的三度、七度以及较密集的旋律线条放在中音区和高音区，整体音响就会既扎实又清晰。
+          </p>
+
+          <div class="widget-card">
+            <div class="widget-header">
+              <div class="widget-title">
+                <span class="widget-tag">听一听 · 观察</span>
+                同一个大三度在不同音区的听感对比
+              </div>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0 0 0.75rem">
+              下面三个按钮演奏的都是相差 4 个半音的大三度（
+              <code>C + E</code>
+              ），只是所处八度不同。依次点击试听，留意它们在清晰度与重量感上的变化：
+            </p>
             <div class="widget-controls">
-              <button class="btn" id="kb-mode-single" type="button">单音探索</button>
-              <button class="btn active" id="kb-mode-interval" type="button">双音音程锁定 (以首音为基准)</button>
+              <button class="btn" type="button" id="reg-low">低音区 C2+E2（厚重但易浑浊）</button>
+              <button class="btn primary" type="button" id="reg-mid">中音区 C4+E4（清晰饱满，适合铺陈和声）</button>
+              <button class="btn" type="button" id="reg-high">高音区 C6+E6（清脆纤细，适合高音点缀）</button>
             </div>
           </div>
 
-          <svg class="diagram-svg piano-svg" id="kb-svg" viewBox="0 0 700 170" aria-label="可演奏交互式两八度键盘"></svg>
+          <h2 id="sec-2-6">
+            <span class="sec-num">2.6</span>
+            键盘训练：定位、移位、指法与基本触键
+          </h2>
 
-          <div class="readout-strip" id="kb-readout">
-            <div class="readout-item"><span class="lbl">音名:</span><strong id="ro-name">C4</strong></div>
-            <div class="readout-item"><span class="lbl">MIDI 编号:</span><strong id="ro-midi">60</strong></div>
-            <div class="readout-item"><span class="lbl">频率:</span><strong id="ro-freq">261.6 Hz</strong></div>
-            <div class="readout-item"><span class="lbl">相对距离:</span><strong id="ro-interval">点击任意两个键测量音程</strong></div>
+          <p>
+            本书中的键盘训练，目的不是演奏高难度的钢琴独奏曲，而是帮你建立耳朵、手指和键盘之间的直接联系，做到想到一个音高或和弦就能顺手弹出来试听。键盘指法中，左右手都是把
+            <strong>大拇指记为 1 指</strong>
+            ，食指、中指、无名指、小指依次记为
+            <strong>2、3、4、5 指</strong>
+            。从这一章开始，每次花 15 分钟练习下面三个基本动作。
+          </p>
+
+          <p>
+            第一是
+            <strong>闭眼用黑键定位</strong>
+            。闭上眼睛，让双手轻轻摸过键盘表面凸起的黑键。右手用
+            <code>2、3 指</code>
+            找到任意一组“两黑键”，大拇指顺势落到左下方紧挨着的白键上，按下 C；再用
+            <code>2、3、4 指</code>
+            找到任意一组“三黑键”，大拇指落到左下方白键按下
+            F。在不同八度之间来回跳跃寻找，直到不低头看键盘也能马上摸准任意八度的 C 和 F。
+          </p>
+
+          <p>
+            第二是
+            <strong>自然的手型与手臂重量触键</strong>
+            。先把手臂自然垂在身体两侧，看看手掌完全放松时微弯的形状，然后保持这个形状把手放到键盘上——掌关节自然撑住，指尖稳稳立在琴键表面，不要僵硬地翘起手指，也不要让手腕完全塌下去。按键的时候，不要绷紧手腕光靠手指关节去硬戳，而是让肩膀和手腕放松，借着前臂落下的自然重量把琴键按到底。即使使用的是琴键较轻的合成器键盘，这样触键也不容易疲劳，录进
+            DAW 的 MIDI 力度还会自然、均匀得多。
+          </p>
+
+          <p>
+            第三是
+            <strong>五指位置与移位练习</strong>
+            。把右手
+            <code>1～5 指</code>
+            依次放在
+            <code>C4、D4、E4、F4、G4</code>
+            五个相邻的白键上，慢速轮流按下。弹的时候注意前一个音抬起与后一个音落下的衔接：既不要两个音重叠糊在一起，也不要在中间断开很大的缝隙，这种平稳相连的弹法叫做
+            <strong>连奏（Legato）</strong>
+            。熟悉之后，保持这五个音之间
+            <code>全-全-半-全</code>
+            （即
+            <code>2-2-1-2</code>
+            个半音）的距离不变，把整只手平移到以
+            <code>G4</code>
+            为起点（
+            <code>G–A–B–C–D</code>
+            ），再平移到以
+            <code>D4</code>
+            为起点（
+            <code>D–E–F♯–G–A</code>
+            ，此时
+            <code>3 指</code>
+            自然往前站到黑键
+            <code>F♯</code>
+            上）。尽早习惯白键与黑键配合弹奏，以后在任何调上写曲子都不会觉得别扭。
+          </p>
+
+          <div class="practice-box">
+            <div class="box-eyebrow">每日键盘训练 · 15 分钟</div>
+            <h3>阶段 Ⅰ：黑键定位、五指连奏与音程听辨</h3>
+            <ol>
+              <li>
+                <strong>盲摸 C 与 F（3 分钟）：</strong>
+                闭上眼睛，从键盘最低音到最高音依次摸黑键定位并弹出每一个 C 音，往回走时弹出每一个 F
+                音，同时留心听不同音区的音色与重量变化。
+              </li>
+              <li>
+                <strong>五指重量连奏（5 分钟）：</strong>
+                右手在 C 五指位置上按
+                <code>1-2-3-4-5-4-3-2-1</code>
+                慢速往返连奏，肩膀放松，尽量让五个手指弹出的音量均匀一致；接着换左手（
+                <code>5-4-3-2-1</code>
+                对应 C 到 G）做同样的练习，再尝试移到 G 起点和 D 起点。
+              </li>
+              <li>
+                <strong>先唱后弹找音程（7 分钟）：</strong>
+                先在键盘上弹响
+                <code>C4</code>
+                ，试着先用嗓子哼出上方的大三度、纯五度或大六度，再落指去验证有没有找准；熟练后随便换一个琴键（包括黑键，例如
+                <code>E♭4</code>
+                ）作为起点，凭耳朵和半音格数找出同样性质的音程。
+              </li>
+            </ol>
           </div>
-        </div>
 
-        <h2 id="sec-2-4"><span class="sec-num">2.4</span>音程的距离与听觉性质</h2>
-
-        <p>两个音高之间的距离叫做<strong>音程（Interval）</strong>。如果两个音先后响起，它是构成旋律线条的步幅（旋律音程）；如果两个音同时按下，它就是和声色彩最基本的原子（和声音程）。你不需要死记硬背枯燥的度数换算口诀，在创作起步阶段，最重要的是把每一个半音步数与它独特的<strong>听觉性格及融合度</strong>直接挂钩。</p>
-
-        <table class="book-table">
-          <thead>
-            <tr>
-              <th style="width: 15%;">半音步数</th>
-              <th style="width: 20%;">音程名称</th>
-              <th style="width: 22%;">C 为起点的例子</th>
-              <th>听觉质感与编曲中的常见表情</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>0 / 12</code></td>
-              <td>纯一度 / 纯八度</td>
-              <td>C – C</td>
-              <td><strong>极度融合（空灵叠置）：</strong>两个音几乎融为一体，八度叠奏常用于加厚旋律或低音轮廓，不改变任何和声色彩。</td>
-            </tr>
-            <tr>
-              <td><code>1 / 2</code></td>
-              <td>小二度 / 大二度</td>
-              <td>C – D♭ / C – D</td>
-              <td><strong>尖锐摩擦与紧贴流动：</strong>横向是旋律最顺滑的级进呼吸；纵向同时按下会产生强烈的拍频碰撞，小二度刺耳紧迫，大二度在现代流行钢琴与日系和声中常用来制造晶莹温润的簇状摩擦感。</td>
-            </tr>
-            <tr>
-              <td><code>3 / 4</code></td>
-              <td>小三度 / 大三度</td>
-              <td>C – E♭ / C – E</td>
-              <td><strong>冷暖情绪的核心开关：</strong>丰满悦耳的不完全协和音程。小三度内敛、忧郁、深沉；大三度明亮、温暖、舒展，它们直接决定了大小调和弦的底色。</td>
-            </tr>
-            <tr>
-              <td><code>5 / 7</code></td>
-              <td>纯四度 / 纯五度</td>
-              <td>C – F / C – G</td>
-              <td><strong>岩石般的骨架感：</strong>澄澈、空旷、高度稳定，几乎没有冷暖倾向。纯五度是电吉他强力和弦（Power Chord）与管弦低音支撑的支柱；纯四度则常带有古朴、圣咏或东亚五声旋律的悬浮感。</td>
-            </tr>
-            <tr>
-              <td><code>6</code></td>
-              <td>三全音（增四/减五）</td>
-              <td>C – F♯</td>
-              <td><strong>悬崖边缘的不安张力：</strong>恰好把八度对半劈开，极度不稳定，迫切渴望向内收缩或向外扩张解决，是制造悬念、奇幻感与和声推动力的核心引擎。</td>
-            </tr>
-            <tr>
-              <td><code>8 / 9</code></td>
-              <td>小六度 / 大六度</td>
-              <td>C – A♭ / C – A</td>
-              <td><strong>宽广而富于歌唱性的甜美：</strong>作为三度的转位，它既保留了三度的冷暖色彩，又拉开了开阔的声部呼吸空间，在双声部人声和弦乐对位中极为动听。</td>
-            </tr>
-            <tr>
-              <td><code>10 / 11</code></td>
-              <td>小七度 / 大七度</td>
-              <td>C – B♭ / C – B</td>
-              <td><strong>都会悬浮感与酸楚张力：</strong>小七度温和松弛，带着蓝调与流行律动的流动感；大七度（差半音到八度）单独听尖锐酸楚，放进多音和弦里却能瞬间酿出爵士与二次元都会风的透明梦幻感。</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="widget-card">
-          <div class="widget-header">
-            <div class="widget-title">
-              <span class="widget-tag">听一听</span>
-              以 C4 为根音的十二种音程色彩速听
-            </div>
+          <div class="summary-box">
+            <h3>本章要点回顾</h3>
+            <ul>
+              <li>
+                <strong>八度与十二平均律：</strong>
+                频率翻倍构成一个八度，十二平均律将一个八度等比均分为 12 个半音。在键盘上，
+                <code>E–F</code>
+                与
+                <code>B–C</code>
+                中间没有黑键，本身就是半音；其余相邻白键之间都隔着一个黑键，相差一个全音。
+              </li>
+              <li>
+                <strong>三套音高标记：</strong>
+                音名（如
+                <code>C4</code>
+                ）和 MIDI 编号（如
+                <code>60</code>
+                ）用来准确指定物理音高位置，首调唱名（
+                <code>Do、Re、Mi...</code>
+                ）用来体会音符在调内的相对位置与情绪倾向。
+              </li>
+              <li>
+                <strong>音程的听感：</strong>
+                纯八度、纯五度、纯四度稳定开阔；大小三度与大小六度决定明亮或柔和的冷暖色彩；二度、七度与三全音带来不同程度的碰撞、色彩张力与解决倾向。
+              </li>
+              <li>
+                <strong>音区与“下疏上密”：</strong>
+                同样的音程放在低音区容易浑浊，放在中高音区更清晰。编曲时低音区宜简洁开阔，把密集的和声与旋律留给中高音区。
+              </li>
+            </ul>
           </div>
-          <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0;">点击按钮：先先后奏响旋律音程，随即同时鸣响和声音程，闭上眼睛记住它们的摩擦度与冷暖气质。</p>
-          <div class="interval-grid" id="interval-btns"></div>
-        </div>
 
-        <h2 id="sec-2-5"><span class="sec-num">2.5</span>音区对听感与编曲清晰度的影响</h2>
+          <nav class="chapter-pager">
+            <a class="pager-link" href="chapter-01.html">
+              <span class="dir">← 上一章</span>
+              <span class="tit">第 1 章　声音如何成为音乐</span>
+            </a>
+            <a class="pager-link" href="chapter-03.html" style="text-align: right">
+              <span class="dir">下一章 →</span>
+              <span class="tit">第 3 章　音乐的时间坐标</span>
+            </a>
+          </nav>
+        </article>
+      </main>
+    </div>
 
-        <p>同样是一个大三度音程 <code>C – E</code>，在中央 C 附近（<code>C4 – E4</code>）弹奏时温暖清澈，可如果你把它原封不动地往下平移两个八度到低音区（<code>C2 – E2</code>）同时按下，听到的却会是一团混沌闷重的轰鸣。许多初学者在写多声部编曲时，明明和弦理论没有任何错误，整首曲子听起来却像蒙了一层脏毛毯，罪魁祸首往往就是忽略了<strong>音区（Register）的物理特性</strong>。</p>
-
-        <p>由于低音的波长长、泛音列密集重叠在人耳敏感的中低频段，越往低音区走，紧邻音符同时发声时的频率打架（掩蔽效应）就越剧烈；越往高音区走，频率间隔拉开，再密集的音符也能保持晶莹剔透，但声音的能量重量感也会随之变轻、变脆。因此在编曲排布音高空间时，有一条贯穿古典配器与现代混音的黄金准则——<strong>“下疏上密”</strong>：在低音区（C3 以下）尽量只放单音根音或空旷的八度、纯五度作为地基，把决定冷暖色彩的三度、七度与密集旋律留给中音与高音区。</p>
-
-        <div class="widget-card">
-          <div class="widget-header">
-            <div class="widget-title">
-              <span class="widget-tag">听一听 · 观察</span>
-              同一个大三度在不同音区的清晰度对比
-            </div>
-          </div>
-          <div class="widget-controls">
-            <button class="btn" type="button" id="reg-low">低音区 C2+E2（浑浊轰鸣，忌密集堆积）</button>
-            <button class="btn primary" type="button" id="reg-mid">中音区 C4+E4（温暖饱满，和声黄金区）</button>
-            <button class="btn" type="button" id="reg-high">高音区 C6+E6（纤细晶莹，点缀装饰区）</button>
-          </div>
-        </div>
-
-        <h2 id="sec-2-6"><span class="sec-num">2.6</span>键盘训练：定位、五指姿态与基本触键</h2>
-
-        <p>作为一名以创作和编曲为目标的制作人，你练习键盘的目的不是去音乐厅背谱演奏李斯特，而是让双手成为大脑与 DAW 之间零延迟的传感器。从今天开始的每次 15 分钟键盘训练，请先建立以下三个基础习惯：</p>
-
-        <p>第一是<strong>用黑键盲摸定位</strong>。在键盘上把大拇指编为 <code>1 指</code>，食指到小指依次为 <code>2、3、4、5 指</code>。闭上眼睛，双手轻轻拂过琴键表面凸起的黑键群，用右手 <code>2、3 指</code> 摸到任意一组“两黑键”，然后拇指自然滑落到左下方白键按下 C；再用 <code>2、3、4 指</code> 摸到“三黑键”，拇指滑落按下 F。反复在不同八度跳跃定位，直到你不低头看键盘也能一秒钟摸准任何八度的 C 和 F。</p>
-
-        <p>第二是<strong>自然拱形手型与手臂重量触键</strong>。很多新手弹MIDI键盘时要么手指僵硬翘起像鸡爪，要么整个手掌塌陷趴在琴键上。最省力且声音最均匀的姿态，就像你自然垂下手臂走路时手掌微微握着一颗鸡蛋的形状——掌关节自然撑起，指尖第一关节垂直立在琴键上，按下琴键的力量不是靠手指关节生硬地“抠”下去，而是让肩膀与手腕彻底放松，把前臂的自然重量顺着指尖“落”进键底。哪怕你用的是半配重甚至无配重的合成器键盘，这种重量落键也会让录进卷帘窗的 MIDI 力度曲线呈现出极其自然的人类呼吸感。</p>
-
-        <p>第三是<strong>五指把位平移（移位意识）</strong>。把右手 <code>1～5 指</code> 分别放在 <code>C4、D4、E4、F4、G4</code> 五个相邻白键上（C 五指把位），按任意顺序慢速连贯地弹奏，体会前一个音松开与后一个音落下的无缝交接（连奏 Legato）；熟练后，试着保持 <code>全-全-半-全</code> 的半音步数关系，把整个五指把位平移到以 G4 为起点（<code>G-A-B-C-D</code>）甚至以 D4 为起点（<code>D-E-F♯-G-A</code>，注意 3 指自然站上黑键 <code>F♯</code>）。当你不再畏惧黑键，键盘在你眼里就真正变成了自由平移的十二平均律画布。</p>
-
-        <div class="practice-box">
-          <div class="box-eyebrow">每日键盘训练 · 15 分钟</div>
-          <h3>阶段 Ⅰ：盲摸锚点与音程听觉映射</h3>
-          <ol>
-            <li><strong>盲摸 C / F 锚点（3 分钟）：</strong>闭眼在全键盘从最低音到最高音依次摸黑键定位并弹出每一个 C 音，返程时弹出每一个 F 音，监听不同八度音区的重量变化。</li>
-            <li><strong>五指重量连奏（5 分钟）：</strong>右手 <code>1-2-3-4-5-4-3-2-1</code> 在 C 把位慢速往返，要求肩膀松沉，五颗音的响度完全均匀，随后换左手（<code>5-4-3-2-1</code> 对应 C 到 G）做同样练习。</li>
-            <li><strong>边唱边找音程（7 分钟）：</strong>先按下 C4，先用嗓子哼出你想象中的大三度、纯五度或小六度，再落指去验证自己猜对没有；接着随便换一个黑键作为起点（如 <code>E♭</code>），完全凭耳朵和半音步数摸出同样性格的音程。</li>
-          </ol>
-        </div>
-
-        <div class="summary-box">
-          <h3>本章创作要点总结</h3>
-          <ul>
-            <li><strong>十二平均律与半音思维：</strong>八度被均分为 12 个半音格，放下“只看白键”的思维定势，记住 <code>E–F</code> 与 <code>B–C</code> 是仅有的两处紧邻白键天然半音。</li>
-            <li><strong>三套坐标自由换算：</strong>用音名（C4）和 MIDI 编号（60）精确锁定物理位置，用首调唱名（Do-Re-Mi）感知旋律与和声的相对情绪角色。</li>
-            <li><strong>音程即色彩原子：</strong>三度与六度决定冷暖甜美，四度与五度提供空旷骨架，二度、七度与三全音制造摩擦、都市悬浮感与推进张力。</li>
-            <li><strong>音区决定清晰度：</strong>遵循“下疏上密”的泛音物理规律，低音区保持简洁开阔，中音区承载饱满和声，高音区挥洒精致线条。</li>
-          </ul>
-        </div>
-
-        <nav class="chapter-pager">
-          <a class="pager-link" href="chapter-01.html">
-            <span class="dir">← 上一章</span>
-            <span class="tit">第 1 章　声音如何成为音乐</span>
-          </a>
-          <a class="pager-link" href="chapter-03.html" style="text-align: right;">
-            <span class="dir">下一章 →</span>
-            <span class="tit">第 3 章　音乐的时间坐标</span>
-          </a>
-        </nav>
-      </article>
-    </main>
-  </div>
-
-  
-  <script src="assets/audio.js"></script>
-  <script src="assets/chapter-02.js"></script>
-</body>
+    <script src="assets/audio.js"></script>
+    <script src="assets/chapter-02.js"></script>
+  </body>
 </html>

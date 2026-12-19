@@ -1,356 +1,757 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>第 3 章 音乐的时间坐标 · 《音乐的构造与表达》</title>
-  <link rel="stylesheet" href="assets/style.css" />
-  <script src="assets/app.js"></script>
-</head>
-<body>
-  <div class="book-layout">
-    <aside class="sidebar"><a href="index.html">返回目录</a></aside>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第 3 章 音乐的时间坐标 · 《音乐的构造与表达》</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/app.js"></script>
+  </head>
+  <body>
+    <div class="book-layout">
+      <aside class="sidebar"><a href="index.html">返回目录</a></aside>
 
-    <main class="main-pane">
-      <article class="chapter-article">
-        <header class="chapter-header">
-          <div class="chapter-eyebrow">第一篇 · 第 3 章</div>
-          <h1 class="chapter-title">音乐的时间坐标</h1>
-          <p class="chapter-lead">物理钟表里的每一秒钟都是冷漠而均质的，音乐却在时间之上建立了一套有心跳、有重力、有呼吸周期的弹性坐标，一切令人欲罢不能的律动都诞生于音符与这套坐标之间的微妙借力。</p>
-        </header>
+      <main class="main-pane">
+        <article class="chapter-article">
+          <header class="chapter-header">
+            <div class="chapter-eyebrow">第一篇 · 第 3 章</div>
+            <h1 class="chapter-title">音乐的时间坐标</h1>
+            <p class="chapter-lead">
+              第 2 章把音高整理成了键盘与半音台阶；这一章我们讨论音乐在时间上的组织方式，也就是节奏与节拍。
+            </p>
+          </header>
 
-        <p>如果说第 2 章探讨的音高键盘是音乐的纵向建筑图纸，那么本章要建立的时间坐标就是驱动整座建筑运转的引力场。在实际审听初学者的作品时，我发现一个极为普遍的现象：当听众觉得一段音乐“业余”“散漫”或者“没有让人想点头的冲动”时，十有八九不是因为和弦不够高级，而是因为创作者心里缺乏一根稳固而有弹性的时间标尺——音符要么像没对齐的砖头一样拖泥带水，要么像毫无轻重层级的打字机一样机械僵直。</p>
+          <p>
+            在日常的钟表时间里，每一秒的长度都是均等且没有轻重之分的。但音乐里的时值不是用绝对秒数来组织的，而是在一条均匀脉冲的基础上，建立起有快慢、有分组、有强弱层级的时间坐标。很多时候，一段音乐听起来散乱、生硬，或者缺少吸引人听下去的律动感，问题并不出在和弦或音色不够丰富，而是创作者心里还没有建立起稳定的时间标尺——音符要么落点不准、拖沓飘忽，要么每个音都机械均等、缺乏轻重起伏。
+          </p>
 
-        <p>在第二篇正式深入切分、Swing 与令人上瘾的 Groove 之前，我们必须先把音乐丈量时间的底层坐标系彻底立稳，并且让五线谱上的节奏符号与钢琴卷帘窗里的网格刻度在你的脑海中合二为一。</p>
+          <p>
+            在后面深入讨论切分、Swing
+            与各种律动变化之前，我们需要先把音乐的时间坐标立起来，并且把五线谱上的节奏记号和钢琴卷帘窗里的网格刻度对应清楚。
+          </p>
 
-        <h2 id="sec-3-1"><span class="sec-num">3.1</span>拍、速度、节拍与小节</h2>
+          <h2 id="sec-3-1">
+            <span class="sec-num">3.1</span>
+            拍、速度、节拍与小节
+          </h2>
 
-        <p>当你听着一首喜欢的乐曲不由自主地用脚尖点地时，脚尖每一次均匀落下的脉冲，就是音乐中最基本的时间刻度——<strong>拍（Beat / Pulse）</strong>。拍本身不一定需要由底鼓或打击乐敲出来，哪怕在一段只有小提琴独奏的柔板里，这根隐形的心跳也始终在背景中默默搏动，为所有长短不一的音符提供参照。</p>
+          <p>
+            听一首节奏明快的曲子时，听众往往会跟着音乐匀速点头或轻拍脚尖。每一次均匀落下的点，就是音乐中最基本的时间刻度——
+            <strong>拍（Beat / Pulse）</strong>
+            。拍本身不一定非要由底鼓敲出来；即使在一段只有钢琴或小提琴独奏的乐段里，这层稳定的脉冲也同样存在，所有长短不同的音符和休止，都是以它为参照来安排的。
+          </p>
 
-        <p>心跳跳得有多快，叫做<strong>速度（Tempo）</strong>，在数字音频工作站中统一用 <strong>BPM（Beats Per Minute，每分钟拍数）</strong>来度量。<code>60 BPM</code> 意味着正好每秒钟一拍，沉稳如钟摆，常见于抒情慢歌或宏大的管弦铺陈；<code>120～128 BPM</code> 恰好是人类快步疾走或轻跑时的兴奋心率，统治着绝大多数 House、Trance 与流行舞曲；而当代日系动画摇滚（Anisong）与高密度 VOCALOID 曲目则常常飙升到 <code>170～210 BPM</code>，用密集的脉冲制造出令人血脉偾张的“疾走感”。</p>
+          <p>
+            拍子行进得有多快，叫做
+            <strong>速度（Tempo）</strong>
+            。在数字音频工作站（DAW）里，速度统一用
+            <strong>BPM（Beats Per Minute，每分钟拍数）</strong>
+            表示。
+            <code>60 BPM</code>
+            表示每分钟 60 拍，也就是每秒一拍，适合慢速抒情曲或沉稳的铺陈；
+            <code>120～128 BPM</code>
+            接近快步走的速度，在流行舞曲、House 和许多轻快的流行歌中十分常见；而日系动画摇滚和高速 VOCALOID 曲目常常在
+            <code>170～200 BPM</code>
+            以上，用快速连续的拍点带来强烈的推进感。
+          </p>
 
-        <p>如果所有的拍子都毫无区别地“哒、哒、哒、哒”无限延伸下去，听众很快就会失去方向。我们的听觉天生喜欢把连续脉冲按固定数量打包分组，给每组的第一拍赋予更沉稳的心理落点，这种“有规律的强弱周期循环”就叫做<strong>节拍（Meter）</strong>，而每一个完整的周期盒子就叫做一个<strong>小节（Bar / Measure）</strong>，在乐谱上用垂直的小节线隔开，在 DAW 时间线上则标示为 <code>1, 2, 3, 4...</code> 的主刻度。</p>
+          <p>
+            如果拍子只是无休止地“哒、哒、哒、哒”响下去，听众很快就会分不清自己听到了哪里。人类听觉会自然地把连续的拍点按固定数量分组，让每一组的第一个拍点成为稳定的落脚点。这种“强弱按固定周期重复”的组织方式，叫做
+            <strong>节拍（Meter）</strong>
+            ；每一个完整的循环周期，就叫做一个
+            <strong>小节（Bar / Measure）</strong>
+            。在五线谱里，小节之间用竖直的小节线隔开；在 DAW 的时间线上，通常标为
+            <code>1, 2, 3, 4...</code>
+            这样的主刻度。
+          </p>
 
-        <p>写在乐谱开头或 DAW 走带控制器上的分数记号叫做<strong>拍号（Time Signature）</strong>，例如最常见的 <code>4/4</code>、<code>3/4</code> 与 <code>6/8</code>：<strong>下方的分母代表“以几分音符为一拍”</strong>（4 即以四分音符为一拍，8 即以八分音符为一拍），<strong>上方的分子代表“每小节包含几拍”</strong>。同样是六个八分音符的长度，<code>3/4</code> 拍按“两小格为一拍、共三拍”组织，听起来是圆舞曲般旋转摇曳的三步舞；而 <code>6/8</code> 拍按“三小格抱成一大拍、共两大拍”组织，听起来却是船歌或摇滚抒情曲般左右晃动的双摆锤。</p>
+          <p>
+            写在乐谱开头或 DAW 走带栏上的分数记号，叫做
+            <strong>拍号（Time Signature）</strong>
+            ，最常见的是
+            <code>4/4</code>
+            、
+            <code>3/4</code>
+            和
+            <code>6/8</code>
+            。其中
+            <strong>下面的数字表示“以几分音符为一拍”</strong>
+            （4 表示四分音符为一拍，8 表示八分音符为一拍），
+            <strong>上面的数字表示“每小节有几拍”</strong>
+            。需要注意
+            <code>3/4</code>
+            和
+            <code>6/8</code>
+            的区别：虽然一小节里都刚好能放进六个八分音符，但
+            <code>3/4</code>
+            拍是“每两个八分音符为一拍、每小节三拍”（强–弱–弱），听起来像圆舞曲的三步旋转；而
+            <code>6/8</code>
+            拍习惯按“每三个八分音符合成一大拍、每小节两大拍”（强–弱–弱、次强–弱–弱）来感受，摇晃起来更像左右摆动的双拍子。
+          </p>
 
-        <h2 id="sec-3-2"><span class="sec-num">3.2</span>音符时值、休止、附点与延音线</h2>
+          <h2 id="sec-3-2">
+            <span class="sec-num">3.2</span>
+            音符、休止、附点与连音
+          </h2>
 
-        <p>音乐不按“0.37 秒”这样的绝对物理时间来写音符，而是采用一套与速度自动联动的<strong>二等分比例树</strong>。以一个占满 <code>4/4</code> 拍整小节的<strong>全音符（Whole Note，4 拍）</strong>为树干，每次对半切分，就依次得到<strong>二分音符（2 拍）</strong>、<strong>四分音符（1 拍）</strong>、<strong>八分音符（1/2 拍）</strong>与<strong>十六分音符（1/4 拍，即一拍均匀切四刀）</strong>。</p>
+          <p>
+            记谱法不用“0.37 秒”这样的绝对时间，而是用一套按比例划分的
+            <strong>二等分时值树</strong>
+            。不管速度怎么调，这套比例关系始终成立。以占满
+            <code>4/4</code>
+            拍一整小节的
+            <strong>全音符（Whole Note，4 拍）</strong>
+            为起点，每次对半切分，就依次得到
+            <strong>二分音符（2 拍）</strong>
+            、
+            <strong>四分音符（1 拍）</strong>
+            、
+            <strong>八分音符（1/2 拍）</strong>
+            和
+            <strong>十六分音符（1/4 拍，即把一拍均匀分成四份）</strong>
+            。这也直接对应着 DAW 钢琴卷帘窗里的网格精度（
+            <code>1/1</code>
+            、
+            <code>1/2</code>
+            、
+            <code>1/4</code>
+            、
+            <code>1/8</code>
+            、
+            <code>1/16</code>
+            ）。
+          </p>
 
-        <figure class="figure-card">
-          <svg class="diagram-svg" viewBox="0 0 680 210" aria-label="音符时值比例树与卷帘窗网格对照">
-            <!-- 标题栏 -->
-            <text x="14" y="22" font-size="11" class="muted-text">时值层级 (以 4/4 拍 1 小节为例)</text>
-            <text x="666" y="22" font-size="11" text-anchor="end" class="muted-text">对应 DAW 网格分辨率</text>
+          <figure class="figure-card">
+            <svg class="diagram-svg" viewBox="0 0 680 210" aria-label="音符时值比例树与卷帘窗网格对照">
+              <!-- 标题栏 -->
+              <text x="14" y="22" font-size="11" class="muted-text">时值层级 (以 4/4 拍 1 小节为例)</text>
+              <text x="666" y="22" font-size="11" text-anchor="end" class="muted-text">对应 DAW 网格分辨率</text>
 
-            <!-- 全音符 1/1 -->
-            <rect x="14" y="32" width="652" height="26" rx="2" fill="var(--voice-1)" opacity="0.20" stroke="var(--voice-1)" />
-            <text x="340" y="49" font-size="11.5" font-weight="600" text-anchor="middle">全音符 (4 拍) · 1 Bar</text>
+              <!-- 全音符 1/1 -->
+              <rect
+                x="14"
+                y="32"
+                width="652"
+                height="26"
+                rx="2"
+                fill="var(--voice-1)"
+                opacity="0.20"
+                stroke="var(--voice-1)"
+              />
+              <text x="340" y="49" font-size="11.5" font-weight="600" text-anchor="middle">全音符 (4 拍) · 1 Bar</text>
 
-            <!-- 二分音符 1/2 -->
-            <rect x="14"  y="66" width="323" height="26" rx="2" fill="var(--voice-1)" opacity="0.28" stroke="var(--voice-1)" />
-            <rect x="343" y="66" width="323" height="26" rx="2" fill="var(--voice-1)" opacity="0.28" stroke="var(--voice-1)" />
-            <text x="175" y="83" font-size="11" text-anchor="middle">二分音符 (2 拍) · 1/2</text>
-            <text x="504" y="83" font-size="11" text-anchor="middle">二分音符 (2 拍) · 1/2</text>
+              <!-- 二分音符 1/2 -->
+              <rect
+                x="14"
+                y="66"
+                width="323"
+                height="26"
+                rx="2"
+                fill="var(--voice-1)"
+                opacity="0.28"
+                stroke="var(--voice-1)"
+              />
+              <rect
+                x="343"
+                y="66"
+                width="323"
+                height="26"
+                rx="2"
+                fill="var(--voice-1)"
+                opacity="0.28"
+                stroke="var(--voice-1)"
+              />
+              <text x="175" y="83" font-size="11" text-anchor="middle">二分音符 (2 拍) · 1/2</text>
+              <text x="504" y="83" font-size="11" text-anchor="middle">二分音符 (2 拍) · 1/2</text>
 
-            <!-- 四分音符 1/4 -->
-            <g transform="translate(0, 100)">
-              <rect x="14"  y="0" width="158.5" height="26" rx="2" fill="var(--voice-2)" opacity="0.28" stroke="var(--voice-2)" />
-              <rect x="178.5" y="0" width="158.5" height="26" rx="2" fill="var(--voice-1)" opacity="0.24" stroke="var(--voice-1)" />
-              <rect x="343" y="0" width="158.5" height="26" rx="2" fill="var(--voice-2)" opacity="0.18" stroke="var(--voice-2)" />
-              <rect x="507.5" y="0" width="158.5" height="26" rx="2" fill="var(--voice-1)" opacity="0.24" stroke="var(--voice-1)" />
-              <text x="93"  y="17" font-size="10.5" font-weight="600" text-anchor="middle">第 1 拍 (1/4)</text>
-              <text x="257" y="17" font-size="10.5" text-anchor="middle">第 2 拍 (1/4)</text>
-              <text x="422" y="17" font-size="10.5" text-anchor="middle">第 3 拍 (1/4)</text>
-              <text x="586" y="17" font-size="10.5" text-anchor="middle">第 4 拍 (1/4)</text>
-            </g>
+              <!-- 四分音符 1/4 -->
+              <g transform="translate(0, 100)">
+                <rect
+                  x="14"
+                  y="0"
+                  width="158.5"
+                  height="26"
+                  rx="2"
+                  fill="var(--voice-2)"
+                  opacity="0.28"
+                  stroke="var(--voice-2)"
+                />
+                <rect
+                  x="178.5"
+                  y="0"
+                  width="158.5"
+                  height="26"
+                  rx="2"
+                  fill="var(--voice-1)"
+                  opacity="0.24"
+                  stroke="var(--voice-1)"
+                />
+                <rect
+                  x="343"
+                  y="0"
+                  width="158.5"
+                  height="26"
+                  rx="2"
+                  fill="var(--voice-2)"
+                  opacity="0.18"
+                  stroke="var(--voice-2)"
+                />
+                <rect
+                  x="507.5"
+                  y="0"
+                  width="158.5"
+                  height="26"
+                  rx="2"
+                  fill="var(--voice-1)"
+                  opacity="0.24"
+                  stroke="var(--voice-1)"
+                />
+                <text x="93" y="17" font-size="10.5" font-weight="600" text-anchor="middle">第 1 拍 (1/4)</text>
+                <text x="257" y="17" font-size="10.5" text-anchor="middle">第 2 拍 (1/4)</text>
+                <text x="422" y="17" font-size="10.5" text-anchor="middle">第 3 拍 (1/4)</text>
+                <text x="586" y="17" font-size="10.5" text-anchor="middle">第 4 拍 (1/4)</text>
+              </g>
 
-            <!-- 八分音符 1/8 -->
-            <g transform="translate(0, 134)">
-              <rect x="14"    y="0" width="77" height="24" rx="2" fill="var(--voice-3)" opacity="0.28" stroke="var(--voice-3)" />
-              <rect x="95"    y="0" width="77" height="24" rx="2" fill="var(--voice-3)" opacity="0.18" stroke="var(--voice-3)" />
-              <rect x="178.5" y="0" width="77" height="24" rx="2" fill="var(--voice-3)" opacity="0.28" stroke="var(--voice-3)" />
-              <rect x="259.5" y="0" width="77" height="24" rx="2" fill="var(--voice-3)" opacity="0.18" stroke="var(--voice-3)" />
-              <rect x="343"   y="0" width="77" height="24" rx="2" fill="var(--voice-3)" opacity="0.28" stroke="var(--voice-3)" />
-              <rect x="424"   y="0" width="77" height="24" rx="2" fill="var(--voice-3)" opacity="0.18" stroke="var(--voice-3)" />
-              <rect x="507.5" y="0" width="77" height="24" rx="2" fill="var(--voice-3)" opacity="0.28" stroke="var(--voice-3)" />
-              <rect x="588.5" y="0" width="77" height="24" rx="2" fill="var(--voice-3)" opacity="0.18" stroke="var(--voice-3)" />
-              <text x="52" y="16" font-size="9.5" text-anchor="middle" class="mono-text">1</text>
-              <text x="133" y="16" font-size="9.5" text-anchor="middle" class="mono-text">&amp; (反拍)</text>
-              <text x="217" y="16" font-size="9.5" text-anchor="middle" class="mono-text">2</text>
-              <text x="298" y="16" font-size="9.5" text-anchor="middle" class="mono-text">&amp;</text>
-              <text x="381" y="16" font-size="9.5" text-anchor="middle" class="mono-text">3</text>
-              <text x="462" y="16" font-size="9.5" text-anchor="middle" class="mono-text">&amp;</text>
-              <text x="546" y="16" font-size="9.5" text-anchor="middle" class="mono-text">4</text>
-              <text x="627" y="16" font-size="9.5" text-anchor="middle" class="mono-text">&amp;</text>
-            </g>
+              <!-- 八分音符 1/8 -->
+              <g transform="translate(0, 134)">
+                <rect
+                  x="14"
+                  y="0"
+                  width="77"
+                  height="24"
+                  rx="2"
+                  fill="var(--voice-3)"
+                  opacity="0.28"
+                  stroke="var(--voice-3)"
+                />
+                <rect
+                  x="95"
+                  y="0"
+                  width="77"
+                  height="24"
+                  rx="2"
+                  fill="var(--voice-3)"
+                  opacity="0.18"
+                  stroke="var(--voice-3)"
+                />
+                <rect
+                  x="178.5"
+                  y="0"
+                  width="77"
+                  height="24"
+                  rx="2"
+                  fill="var(--voice-3)"
+                  opacity="0.28"
+                  stroke="var(--voice-3)"
+                />
+                <rect
+                  x="259.5"
+                  y="0"
+                  width="77"
+                  height="24"
+                  rx="2"
+                  fill="var(--voice-3)"
+                  opacity="0.18"
+                  stroke="var(--voice-3)"
+                />
+                <rect
+                  x="343"
+                  y="0"
+                  width="77"
+                  height="24"
+                  rx="2"
+                  fill="var(--voice-3)"
+                  opacity="0.28"
+                  stroke="var(--voice-3)"
+                />
+                <rect
+                  x="424"
+                  y="0"
+                  width="77"
+                  height="24"
+                  rx="2"
+                  fill="var(--voice-3)"
+                  opacity="0.18"
+                  stroke="var(--voice-3)"
+                />
+                <rect
+                  x="507.5"
+                  y="0"
+                  width="77"
+                  height="24"
+                  rx="2"
+                  fill="var(--voice-3)"
+                  opacity="0.28"
+                  stroke="var(--voice-3)"
+                />
+                <rect
+                  x="588.5"
+                  y="0"
+                  width="77"
+                  height="24"
+                  rx="2"
+                  fill="var(--voice-3)"
+                  opacity="0.18"
+                  stroke="var(--voice-3)"
+                />
+                <text x="52" y="16" font-size="9.5" text-anchor="middle" class="mono-text">1</text>
+                <text x="133" y="16" font-size="9.5" text-anchor="middle" class="mono-text">&amp; (反拍)</text>
+                <text x="217" y="16" font-size="9.5" text-anchor="middle" class="mono-text">2</text>
+                <text x="298" y="16" font-size="9.5" text-anchor="middle" class="mono-text">&amp;</text>
+                <text x="381" y="16" font-size="9.5" text-anchor="middle" class="mono-text">3</text>
+                <text x="462" y="16" font-size="9.5" text-anchor="middle" class="mono-text">&amp;</text>
+                <text x="546" y="16" font-size="9.5" text-anchor="middle" class="mono-text">4</text>
+                <text x="627" y="16" font-size="9.5" text-anchor="middle" class="mono-text">&amp;</text>
+              </g>
 
-            <!-- 十六分音符 1/16 -->
-            <g transform="translate(0, 166)" id="svg-16th-row"></g>
-          </svg>
-          
-          <figcaption class="figure-caption">
-            <strong>图 3-1　二等分时值比例树与卷帘窗网格刻度。</strong>在口数十六分音符细分时，国际通用的口诀是 <code>1 - e - &amp; - a, 2 - e - &amp; - a</code>，其中数字落在正拍点，<code>&amp;</code> 恰好落在每拍正中间的反拍上。
-          </figcaption>
-        </figure>
+              <!-- 十六分音符 1/16 -->
+              <g transform="translate(0, 166)" id="svg-16th-row"></g>
+            </svg>
 
-        <p>与每一个音符时值一一对应的，是完全等长的<strong>休止符（Rest）</strong>。请务必在创作初期就刻下一条铁律：<strong>休止不是音乐的中断，而是有精确时值的“静音音符”</strong>。在钢琴卷帘窗里，把一颗四分音符尾巴切短成八分音符并留出半拍空气，和任由它拖满一整拍，产生的弹性天壤之别——伟大的律动往往都是靠精准的“刹车（Mute）”切出来的。</p>
+            <figcaption class="figure-caption">
+              <strong>图 3-1　音符时值比例树与卷帘窗网格刻度。</strong>
+              口数十六分音符时常用
+              <code>1 - e - &amp; - a, 2 - e - &amp; - a</code>
+              ：数字表示每拍的起始正拍，
+              <code>&amp;</code>
+              位于每拍正中间的八分反拍位置，
+              <code>e</code>
+              和
+              <code>a</code>
+              则是介于其间的十六分音符位置。
+            </figcaption>
+          </figure>
 
-        <p>为了打破纯粹二等分的方正感，记谱法与卷帘窗编辑还经常用到三种关键扩展工具：</p>
+          <p>
+            与每一种音符长度相对应的，是同等长度的
+            <strong>休止符（Rest）</strong>
+            。休止不是音乐停下来了，而是和发声一样拥有精确时值的静音部分。在钢琴卷帘窗里，把一个四分音符缩短成八分音符并空出后半拍，和让它一直拖满一整拍，听感完全不同。干净利落的停顿和留白，本身就是节奏型的一部分。
+          </p>
 
-        <ul>
-          <li><strong>附点（Dot）：</strong>跟在音符右边的小圆点，代表<strong>将原音符的时值延长一半（即变为原来的 1.5 倍）</strong>。例如在卷帘窗里，一颗“附点四分音符”等于 <code>1 + 0.5 = 1.5 拍</code>（占 3 个八分音符格），它后面紧跟着剩下的半拍八分音符时，会形成极具推进感的一长一短跳跃；而“附点八分音符 + 十六分音符（占 3 + 1 个十六分音符格）”更是古典进行曲与二次元热血旋律中最常用的切分助跑组合。</li>
-          <li><strong>延音线（Tie）：</strong>连接两个<strong>相同音高</strong>音符的弧线，表示第二个音不重新按键，把两个时值直接相加。在钢琴卷帘窗里它就是一条跨过拍线甚至跨过小节线的连续长矩形，常用来制造越过强拍边界的切分悬置感。</li>
-          <li><strong>连音（Tuplet，如三连音 Triplet）：</strong>在原本二等分的拍子里强行均匀塞进三颗音（即把 DAW 网格切换为 <code>1/8T</code> 或 <code>1/16T</code>），那种圆润滚动的三分律动瞬间就能中和电子网格的机械感。</li>
-        </ul>
+          <p>如果只用二等分来切分拍子，节奏容易显得方正单调，因此记谱法和卷帘窗编辑里还常用到三种补充记号：</p>
 
-        <h2 id="sec-3-3"><span class="sec-num">3.3</span>强拍与弱拍的层级</h2>
-
-        <p>在 <code>4/4</code> 拍的小节内部，四拍的心理重量并不是均等的：<strong>第 1 拍（Downbeat，正强拍）</strong>像双脚稳稳落回地面的重心点，稳定感最强；<strong>第 2 拍是弱拍</strong>；<strong>第 3 拍是次强拍</strong>，提供小节中段的支撑；<strong>第 4 拍又是弱拍</strong>，带着向下一小节第 1 拍倾倒的助跑倾向。不仅拍与拍之间有强弱，每一拍内部的细分同样嵌套着微观强弱层级——在四个十六分音符 <code>1 - e - &amp; - a</code> 中，正拍 <code>1</code> 最重，中点反拍 <code>&amp;</code> 次之，夹在缝隙里的 <code>e</code> 和 <code>a</code> 最轻巧。</p>
-
-        <p>这里要澄清一个害惨了无数编曲新手的误解：<strong>“强拍”绝不等于你要在每一小节第 1 拍都把所有乐器的 MIDI 力度拉到 127 狠狠砸下去！</strong>强拍真正的含义是<strong>听众心理预期的重力锚点</strong>。在古典华尔兹里，第 1 拍的低音确实沉稳托底；但在现代摇滚、流行、Funk 与电子舞曲中，正是因为听众心里已经默认了 1、3 拍是重心，军鼓（Snare）才故意反其道而行之，重重敲在原本属于弱拍的 <strong>第 2、4 拍（Backbeat）</strong>上，或者让和弦故意抢在第 1 拍之前的半格提前炸响。没有底层强弱坐标作为参照，一切反拍与切分都会沦为无序的混乱。</p>
-
-        <div class="widget-card">
-          <div class="widget-header">
-            <div class="widget-title">
-              <span class="widget-tag">听一听 · 体验</span>
-              节拍层级与网格重力节拍器
-            </div>
-            <div class="widget-controls">
-              <button class="btn primary" id="metro-toggle" type="button">▶ 启动节拍器</button>
-            </div>
-          </div>
-
-          <div class="control-row">
-            <label>拍号切换：
-              <button class="btn active" type="button" data-meter="4/4">4/4（强-弱-次强-弱）</button>
-              <button class="btn" type="button" data-meter="3/4">3/4（强-弱-弱 · 三拍子）</button>
-              <button class="btn" type="button" data-meter="6/8">6/8（两大拍×三细分 · 复合拍）</button>
-            </label>
-          </div>
-          <div class="control-row">
-            <label>速度 <input type="range" id="metro-bpm" min="60" max="176" value="112" /> <code id="metro-bpm-val">112 BPM</code></label>
-            <label><input type="checkbox" id="metro-sub" checked /> 开启拍内细分脉冲</label>
-          </div>
-
-          <div id="metro-leds" style="display:flex; gap:8px; margin-top:0.8rem;"></div>
-        </div>
-
-        <h2 id="sec-3-4"><span class="sec-num">3.4</span>五线谱与钢琴卷帘窗的对应关系</h2>
-
-        <p>很多数字音乐创作者对五线谱望而生畏，其实一旦你习惯了钢琴卷帘窗，再回头看五线谱会发现它们描述的是完全相同的二维时空，只是编码方式各有侧重：<strong>钢琴卷帘窗是“绝对几何直方图”</strong>，音符持续多久，矩形条就画多长，微小的提前抢拍与延迟拖拍一目了然；<strong>五线谱则是“高度压缩的符号速记图”</strong>，它用空心/实心符头、符干与符尾（横梁 Beam）表示时值比例，把节拍分组直接打包成清晰的视觉词块，让你一眼就能扫视几十个小节的声部结构。</p>
-
-        <figure class="figure-card">
-          <div class="widget-header" style="margin-bottom:0.8rem;">
-            <div class="widget-title">
-              <span class="widget-tag">对照谱例</span>
-              同一句两小节旋律在五线谱与钢琴卷帘窗中的精确映射
-            </div>
-            <button class="btn primary" id="score-play-btn" type="button">▶ 同步试听对照句</button>
-          </div>
-
-          <svg class="diagram-svg" viewBox="0 0 680 265" aria-label="五线谱与钢琴卷帘窗对照图">
-            <!-- 上半部：简化标准五线谱 (4/4) -->
-            <text x="14" y="20" font-size="11" font-weight="600" fill="var(--text-muted)">视图 A · 五线谱（通过符头、附点、符尾横梁与休止符表达节拍打包）</text>
-            <!-- 5 条谱线 y = 42, 52, 62, 72, 82 (E4=82, G4=72, B4=62, D5=52, F5=42; C4加线=92) -->
-            <g stroke="var(--border-strong)" stroke-width="1.1">
-              <line x1="50" y1="42" x2="660" y2="42" />
-              <line x1="50" y1="52" x2="660" y2="52" />
-              <line x1="50" y1="62" x2="660" y2="62" />
-              <line x1="50" y1="72" x2="660" y2="72" />
-              <line x1="50" y1="82" x2="660" y2="82" />
-              <!-- 小节线 -->
-              <line x1="50"  y1="42" x2="50"  y2="82" stroke="var(--text-main)" stroke-width="1.5" />
-              <line x1="375" y1="42" x2="375" y2="82" stroke="var(--text-main)" stroke-width="1.3" />
-              <line x1="656" y1="42" x2="656" y2="82" stroke="var(--text-main)" stroke-width="1.3" />
-              <line x1="660" y1="42" x2="660" y2="82" stroke="var(--text-main)" stroke-width="2.4" />
-            </g>
-            <!-- 拍号 4/4 -->
-            <text x="68" y="60" font-size="16" font-weight="700" class="mono-text">4</text>
-            <text x="68" y="78" font-size="16" font-weight="700" class="mono-text">4</text>
-
-            <!-- 小节 1: 附点四分 C4(1.5拍) + 八分 D4(0.5拍) + 八分 E4 + 八分 G4 + 四分 E4 -->
-            <!-- C4 (加线 y=92, x=110) -->
-            <line x1="100" y1="92" x2="120" y2="92" stroke="var(--text-main)" stroke-width="1.2" />
-            <ellipse cx="110" cy="92" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 110 92)" />
-            <line x1="115" y1="92" x2="115" y2="60" stroke="var(--voice-1)" stroke-width="1.5" />
-            <circle cx="123" cy="92" r="2.1" fill="var(--voice-2)" /> <!-- 附点 -->
-
-            <!-- D4 (八分 y=87, x=212) -->
-            <ellipse cx="212" cy="87" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 212 87)" />
-            <line x1="217" y1="87" x2="217" y2="56" stroke="var(--voice-1)" stroke-width="1.5" />
-            <path d="M217,56 Q226,62 224,70" fill="none" stroke="var(--voice-1)" stroke-width="1.6" />
-
-            <!-- E4 + G4 (两个八分连梁 y=82, y=72, x=246, 280) -->
-            <ellipse cx="246" cy="82" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 246 82)" />
-            <ellipse cx="280" cy="72" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 280 72)" />
-            <line x1="251" y1="82" x2="251" y2="49" stroke="var(--voice-1)" stroke-width="1.5" />
-            <line x1="285" y1="72" x2="285" y2="43" stroke="var(--voice-1)" stroke-width="1.5" />
-            <line x1="250.5" y1="49" x2="285.5" y2="43" stroke="var(--voice-1)" stroke-width="3.2" />
-
-            <!-- E4 (第4拍 四分音符 y=82, x=314) -->
-            <ellipse cx="314" cy="82" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 314 82)" />
-            <line x1="319" y1="82" x2="319" y2="50" stroke="var(--voice-1)" stroke-width="1.5" />
-
-            <!-- 小节 2: 二分音符 A4 (y=67, x=395, 2拍) + 四分休止符 (第3拍 x=531) + 四分 G4 (第4拍 y=72, x=599) -->
-            <ellipse cx="395" cy="67" rx="5.6" ry="4" fill="none" stroke="var(--voice-2)" stroke-width="1.9" transform="rotate(-18 395 67)" />
-            <line x1="400" y1="67" x2="400" y2="36" stroke="var(--voice-2)" stroke-width="1.5" />
-            <!-- 四分休止符符号 -->
-            <path d="M529,49 L535,57 L528,64 L535,71 Q528,74 530,79" fill="none" stroke="var(--text-muted)" stroke-width="2" />
-            <!-- G4 四分 -->
-            <ellipse cx="599" cy="72" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 599 72)" />
-            <line x1="604" y1="72" x2="604" y2="41" stroke="var(--voice-1)" stroke-width="1.5" />
-
-            <!-- 垂直对齐引导虚线 -->
-            <g stroke="var(--border-line)" stroke-dasharray="3 3" stroke-width="1">
-              <line x1="110" y1="98" x2="110" y2="142" />
-              <line x1="212" y1="98" x2="212" y2="142" />
-              <line x1="246" y1="98" x2="246" y2="142" />
-              <line x1="280" y1="98" x2="280" y2="142" />
-              <line x1="314" y1="98" x2="314" y2="142" />
-              <line x1="389" y1="98" x2="389" y2="142" />
-              <line x1="525" y1="98" x2="525" y2="142" />
-              <line x1="593" y1="98" x2="593" y2="142" />
-            </g>
-
-            <!-- 下半部：钢琴卷帘窗 (两小节，每拍宽 68px，每半拍 34px) -->
-            <text x="14" y="132" font-size="11" font-weight="600" fill="var(--text-muted)">视图 B · 钢琴卷帘窗（横轴时间长度与音高网格的直接几何投影）</text>
-            <!-- 卷帘背景框 x: 110..382 (Bar1, 272px), 389..661 (Bar2, 272px) -->
-            <rect x="110" y="142" width="272" height="96" fill="var(--bg-paper)" stroke="var(--border-strong)" />
-            <rect x="389" y="142" width="272" height="96" fill="var(--bg-paper)" stroke="var(--border-strong)" />
-
-            <!-- 左侧键位标签 A4, G4, F4, E4, D4, C4 (每行 16px) -->
-            <g font-size="10" class="mono-text muted-text" text-anchor="end">
-              <text x="102" y="154">A4</text>
-              <text x="102" y="170">G4</text>
-              <text x="102" y="186">F4</text>
-              <text x="102" y="202">E4</text>
-              <text x="102" y="218">D4</text>
-              <text x="102" y="234">C4</text>
-            </g>
-
-            <!-- 网格线 -->
-            <g stroke="var(--border-line)" stroke-width="0.8">
-              <!-- 横线 -->
-              <line x1="110" y1="158" x2="661" y2="158" />
-              <line x1="110" y1="174" x2="661" y2="174" />
-              <line x1="110" y1="190" x2="661" y2="190" />
-              <line x1="110" y1="206" x2="661" y2="206" />
-              <line x1="110" y1="222" x2="661" y2="222" />
-              <!-- 竖拍线 Bar1 -->
-              <line x1="178" y1="142" x2="178" y2="238" />
-              <line x1="246" y1="142" x2="246" y2="238" />
-              <line x1="314" y1="142" x2="314" y2="238" />
-              <!-- 竖拍线 Bar2 -->
-              <line x1="457" y1="142" x2="457" y2="238" />
-              <line x1="525" y1="142" x2="525" y2="238" />
-              <line x1="593" y1="142" x2="593" y2="238" />
-            </g>
-
-            <!-- MIDI 音符条 -->
-            <!-- C4 附点四分 1.5拍 = 102px -->
-            <rect x="111" y="223" width="100" height="14" rx="2" fill="var(--voice-1)" />
-            <!-- D4 八分 0.5拍 = 34px -->
-            <rect x="212" y="207" width="33" height="14" rx="2" fill="var(--voice-1)" />
-            <!-- E4 八分 -->
-            <rect x="246" y="191" width="33" height="14" rx="2" fill="var(--voice-1)" />
-            <!-- G4 八分 -->
-            <rect x="280" y="159" width="33" height="14" rx="2" fill="var(--voice-1)" />
-            <!-- E4 四分 68px -->
-            <rect x="314" y="191" width="66" height="14" rx="2" fill="var(--voice-1)" />
-
-            <!-- Bar2: A4 二分 2拍 = 136px -->
-            <rect x="390" y="143" width="133" height="14" rx="2" fill="var(--voice-2)" />
-            <!-- Bar2 第3拍 空白休止标注 -->
-            <rect x="526" y="144" width="66" height="92" fill="var(--accent-soft)" opacity="0.55" />
-            <text x="559" y="194" font-size="10" text-anchor="middle" fill="var(--voice-2)">休止留白</text>
-            <!-- Bar2 第4拍 G4 四分 -->
-            <rect x="593" y="159" width="66" height="14" rx="2" fill="var(--voice-1)" />
-
-            <!-- 底部拍点标尺 -->
-            <g font-size="10" class="mono-text muted-text">
-              <text x="112" y="254">1.1</text>
-              <text x="178" y="254">1.2</text>
-              <text x="246" y="254">1.3</text>
-              <text x="314" y="254">1.4</text>
-              <text x="390" y="254">2.1</text>
-              <text x="457" y="254">2.2</text>
-              <text x="525" y="254">2.3 (Rest)</text>
-              <text x="593" y="254">2.4</text>
-            </g>
-          </svg>
-
-          <figcaption class="figure-caption">
-            <strong>图 3-2　五线谱与钢琴卷帘窗的双向翻译。</strong>注意观察第 1 小节开头的<strong>附点四分音符 C4</strong> 如何在卷帘窗中直接跨过 <code>1.2</code> 拍线延伸至半拍处，以及第 2 小节第 3 拍的<strong>四分休止符</strong>如何在卷帘窗中体现为干净利落的呼吸留白。
-          </figcaption>
-        </figure>
-
-        <h2 id="sec-3-5"><span class="sec-num">3.5</span>节拍器与创作者的内在时间感</h2>
-
-        <p>很多初学者在 DAW 里录 MIDI 时非常讨厌开节拍器（Click），觉得那声机械的“咔、哒、哒、哒”束缚了自己的情感表达，宁愿关掉节拍器自由弹，录完再用自动量化（Quantize）一键对齐——这恰恰是毁掉演奏生命力最糟糕的习惯。当你心里没有稳定脉冲就盲目弹奏时，遇到技术顺手的地方会不自觉抢快，遇到犹豫的地方又会拖慢，此时如果强行用 100% 网格量化去硬拽，音符不仅容易被吸到错误的格子上，原本自然的微表情也会变得支离破碎。</p>
-
-        <p>成熟的演奏者与制作人从来不把节拍器当成监督自己的狱警，而是把它当成<strong>乐队里最稳健的鼓手搭档</strong>。当你真正具备了内在时间感（Internal Clock），节拍器响起的那一瞬间你其实是“听不见”它的——因为你的指尖落键恰好与木鱼声完美融合成了同一个声音。更进一步练习时，你可以试着把 DAW 节拍器的速度减半，让它<strong>只在第 2、4 反拍上发声</strong>，迫使你自己的身体去主动维持第 1、3 正拍的重心，一旦你能做到这一点，你录进卷帘窗的每一个音符即使不做任何量化，也会自带令人上瘾的弹性呼吸。</p>
-
-        <h2 id="sec-3-6"><span class="sec-num">3.6</span>键盘训练：稳定地演奏不同节奏型</h2>
-
-        <p>在把复杂的旋律加进来之前，我们先在键盘上把双手训练成一台精准而富有弹性的双声部节奏乐器。很多编曲者在写钢琴、合成器或弦乐织体时之所以写不出立体层次，是因为他们的大脑只能同时跟踪一条节奏线；通过左手稳定打拍、右手切换不同细分节奏型的训练，你的双手将第一次建立起真正的多声部独立意识。</p>
-
-        <div class="widget-card">
-          <div class="widget-header">
-            <div class="widget-title">
-              <span class="widget-tag">在键盘上感受</span>
-              四种核心单拍节奏词汇示范器（左手 C3 恒定拍 + 右手 C4–G4 节奏型）
-            </div>
-          </div>
-          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.75rem;">先点击试听每种节奏型的双声部咬合感，再打开上方的节拍器（建议设为 88～100 BPM），在你的 MIDI 键盘上亲手跟弹：</p>
-          <div class="widget-controls">
-            <button class="btn" type="button" data-rhythm="eighths">① 均匀八分音符 (1 &amp; 2 &amp;)</button>
-            <button class="btn" type="button" data-rhythm="dotted">② 附点助跑 (附点八分 + 十六分)</button>
-            <button class="btn" type="button" data-rhythm="syncop">③ 拍内切分 (十六 + 八分 + 十六)</button>
-            <button class="btn" type="button" data-rhythm="triplet">④ 滚动三连音 (一拍均分三份)</button>
-          </div>
-          <div class="readout-strip" id="rhythm-tip">
-            选择上方任意一种节奏词汇试听：左手低音每拍稳稳落一次，右手在高八度演奏节奏细分。
-          </div>
-        </div>
-
-        <div class="practice-box">
-          <div class="box-eyebrow">每日键盘训练 · 20 分钟</div>
-          <h3>阶段 Ⅰ–Ⅱ 衔接：双手时间锚定与节奏换挡</h3>
-          <ol>
-            <li><strong>无声内拍校验（3 分钟）：</strong>把节拍器设在 96 BPM，先跟着拍手 1 小节，接着闭上眼在心里默数 1 小节不拍手，到第 3 小节第 1 拍重新拍下去，检查自己有没有比节拍器抢快或拖慢。</li>
-            <li><strong>无缝节奏换挡（10 分钟）：</strong>左手小指或拇指稳定在每拍正点弹奏低音 <code>C3</code>（绝对不允许跟着右手乱跑），右手在 <code>C4</code> 或 <code>C4-D4-E4-G4</code> 上完成“换挡齿轮”：第 1 小节弹<strong>四分音符</strong> → 第 2 小节无缝切入<strong>八分音符</strong> → 第 3 小节切入<strong>三连音</strong> → 第 4 小节切入<strong>十六分音符</strong>，循环往复，保证每一档的拍速基准纹丝不动。</li>
-            <li><strong>休止切口练习（7 分钟）：</strong>在右手弹奏八分音符时，刻意把每拍的正拍留空（只弹 <code>&amp;</code> 的反拍位置，左手依然弹正拍），体会“左正右反”像拉链一样咬合的经典伴奏律动。</li>
-          </ol>
-        </div>
-
-        <div class="summary-box">
-          <h3>本章创作要点总结</h3>
           <ul>
-            <li><strong>拍是隐形引力：</strong>速度（BPM）决定心跳快慢，拍号（如 <code>4/4</code>、<code>6/8</code>）决定脉冲如何按强弱周期打包成小节。</li>
-            <li><strong>休止与音长同等重要：</strong>一个音什么时候结束，和它什么时候开始一样决定着律动的品质；善用附点打破方正均分，善用延音线跨越强拍边界。</li>
-            <li><strong>强拍是心理锚点而非蛮力重砸：</strong>只有先建立稳固的正拍重力感，落向反拍（2、4 拍或 <code>&amp;</code> 位）的声响才能产生迷人的弹性。</li>
-            <li><strong>双视图协同工作：</strong>用五线谱快速洞察节拍打包与经典句法，用钢琴卷帘窗精细雕琢音符切口与微时值呼吸。</li>
+            <li>
+              <strong>附点（Dot）：</strong>
+              记在音符右边的小圆点，表示
+              <strong>把原音符的时值延长一半（变为原来的 1.5 倍）</strong>
+              。比如一颗附点四分音符等于
+              <code>1 + 0.5 = 1.5 拍</code>
+              （占 3 个八分音符格），后面常接一个半拍的八分音符，形成一长一短的跨越感；而“附点八分音符 + 十六分音符”（占
+              3 格 + 1 格十六分音符）则是进行曲、流行旋律与摇滚中非常常见的跳跃节奏。
+            </li>
+            <li>
+              <strong>延音线（Tie）：</strong>
+              连接两个
+              <strong>相同音高</strong>
+              音符的弧线，表示只按一次、把两个音的时值连起来算。在钢琴卷帘窗里，它表现为一条跨过拍线或小节线的连续矩形音符条，常用来让节奏跨越重拍边界，制造切分感。
+            </li>
+            <li>
+              <strong>连音（Tuplet，如三连音 Triplet）：</strong>
+              打破原本的二等分，把一拍或两拍均匀分成三份（或五份、七份）。在 DAW 里把网格切换到
+              <code>1/8T</code>
+              或
+              <code>1/16T</code>
+              就是三连音刻度，一拍均匀弹出三个音会带来圆润、滚动的推动感。
+            </li>
           </ul>
-        </div>
 
-        <nav class="chapter-pager">
-          <a class="pager-link" href="chapter-02.html">
-            <span class="dir">← 上一章</span>
-            <span class="tit">第 2 章　键盘与音高空间</span>
-          </a>
-          <a class="pager-link" href="chapter-05.html" style="text-align: right;">
-            <span class="dir">下一章 →</span>
-            <span class="tit">第 5 章　节奏的骨架</span>
-          </a>
-        </nav>
-      </article>
-    </main>
-  </div>
+          <h2 id="sec-3-3">
+            <span class="sec-num">3.3</span>
+            强拍与弱拍的层级
+          </h2>
 
-  
-  <script src="assets/audio.js"></script>
-  <script src="assets/labs.js"></script>
-  <script src="assets/chapter-03.js"></script>
-</body>
+          <p>
+            在一个
+            <code>4/4</code>
+            拍的小节里，四拍在听觉上的重心并不相同：
+            <strong>第 1 拍是强拍（Downbeat）</strong>
+            ，给人最稳固的落脚感；
+            <strong>第 2 拍是弱拍</strong>
+            ；
+            <strong>第 3 拍是次强拍</strong>
+            ，承担小节中段的支撑；
+            <strong>第 4 拍又是弱拍</strong>
+            ，往往带着向下一小节第 1 拍过渡的倾向。再往细处看，一拍内部也有强弱层级——在四个十六分音符
+            <code>1 - e - &amp; - a</code>
+            中，拍头
+            <code>1</code>
+            最稳，中间的
+            <code>&amp;</code>
+            次之，夹在缝隙里的
+            <code>e</code>
+            和
+            <code>a</code>
+            最轻。
+          </p>
+
+          <p>
+            这里有一个常见的误解需要澄清：
+            <strong>“强拍”指的不是每一小节第 1 拍都要把所有乐器的音量砸到最大。</strong>
+            强拍首先是听众在心里预设的重力位置。正因为听众心里默认 1、3 拍是稳固的重心，现代流行、摇滚、Funk
+            和电子音乐里的军鼓（Snare）才能够反过来重重敲在第
+            <strong>2、4 拍（反拍 / Backbeat）</strong>
+            上，或者让旋律、和弦提前半拍落进小节。如果底层没有稳固的强弱拍坐标作为参照，反拍与切分也就失去了借力的支点。
+          </p>
+
+          <div class="widget-card">
+            <div class="widget-header">
+              <div class="widget-title">
+                <span class="widget-tag">听一听 · 体验</span>
+                节拍层级与多拍号节拍器
+              </div>
+              <div class="widget-controls">
+                <button class="btn primary" id="metro-toggle" type="button">▶ 启动节拍器</button>
+              </div>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0 0 0.75rem">
+              启动节拍器后切换不同拍号，对比
+              <code>3/4</code>
+              （三拍分组）与
+              <code>6/8</code>
+              （两大拍内含三细分）在重心循环上的差别；也可以开关“拍内细分脉冲”，听清正拍与细分格子的强弱层级。
+            </p>
+
+            <div class="control-row">
+              <label>
+                拍号切换：
+                <button class="btn active" type="button" data-meter="4/4">4/4（强-弱-次强-弱）</button>
+                <button class="btn" type="button" data-meter="3/4">3/4（强-弱-弱 · 三拍子）</button>
+                <button class="btn" type="button" data-meter="6/8">6/8（两大拍×三细分 · 复合拍）</button>
+              </label>
+            </div>
+            <div class="control-row">
+              <label>
+                速度
+                <input type="range" id="metro-bpm" min="60" max="176" value="112" />
+                <code id="metro-bpm-val">112 BPM</code>
+              </label>
+              <label>
+                <input type="checkbox" id="metro-sub" checked />
+                开启拍内细分脉冲
+              </label>
+            </div>
+
+            <div id="metro-leds" style="display: flex; gap: 8px; margin-top: 0.8rem"></div>
+          </div>
+
+          <h2 id="sec-3-4">
+            <span class="sec-num">3.4</span>
+            五线谱与钢琴卷帘窗的对应关系
+          </h2>
+
+          <p>
+            习惯了钢琴卷帘窗的人刚接触五线谱时，往往会觉得那些符头、符干和横梁很抽象。其实两种视图记录的是完全相同的二维信息——横轴是时间，纵轴是音高——只是表达重点不同。
+            <strong>钢琴卷帘窗像一张精确的坐标图</strong>
+            ，音符从哪里开始、持续几格，矩形条的长度直接就能看出来，检查对齐、微调音符尾巴或做非网格偏移非常直观；
+            <strong>五线谱则像一份结构化的速记符号</strong>
+            ，它把每拍内部的音符用横梁（Beam）连成一组，用附点、延音线和休止符标明组合方式，阅读时更容易一下子看清节拍分组与整体乐句。
+          </p>
+
+          <figure class="figure-card">
+            <div class="widget-header" style="margin-bottom: 0.8rem">
+              <div class="widget-title">
+                <span class="widget-tag">对照谱例</span>
+                同一句两小节旋律在五线谱与钢琴卷帘窗中的对应
+              </div>
+              <button class="btn primary" id="score-play-btn" type="button">▶ 同步试听对照句</button>
+            </div>
+
+            <svg class="diagram-svg" viewBox="0 0 680 265" aria-label="五线谱与钢琴卷帘窗对照图">
+              <!-- 上半部：简化标准五线谱 (4/4) -->
+              <text x="14" y="20" font-size="11" font-weight="600" fill="var(--text-muted)">
+                视图 A · 五线谱（通过符头、附点、横梁与休止符展示节拍分组）
+              </text>
+              <!-- 5 条谱线 y = 42, 52, 62, 72, 82 (E4=82, G4=72, B4=62, D5=52, F5=42; C4加线=92) -->
+              <g stroke="var(--border-strong)" stroke-width="1.1">
+                <line x1="50" y1="42" x2="660" y2="42" />
+                <line x1="50" y1="52" x2="660" y2="52" />
+                <line x1="50" y1="62" x2="660" y2="62" />
+                <line x1="50" y1="72" x2="660" y2="72" />
+                <line x1="50" y1="82" x2="660" y2="82" />
+                <!-- 小节线 -->
+                <line x1="50" y1="42" x2="50" y2="82" stroke="var(--text-main)" stroke-width="1.5" />
+                <line x1="375" y1="42" x2="375" y2="82" stroke="var(--text-main)" stroke-width="1.3" />
+                <line x1="656" y1="42" x2="656" y2="82" stroke="var(--text-main)" stroke-width="1.3" />
+                <line x1="660" y1="42" x2="660" y2="82" stroke="var(--text-main)" stroke-width="2.4" />
+              </g>
+              <!-- 拍号 4/4 -->
+              <text x="68" y="60" font-size="16" font-weight="700" class="mono-text">4</text>
+              <text x="68" y="78" font-size="16" font-weight="700" class="mono-text">4</text>
+
+              <!-- 小节 1: 附点四分 C4(1.5拍) + 八分 D4(0.5拍) + 八分 E4 + 八分 G4 + 四分 E4 -->
+              <!-- C4 (加线 y=92, x=110) -->
+              <line x1="100" y1="92" x2="120" y2="92" stroke="var(--text-main)" stroke-width="1.2" />
+              <ellipse cx="110" cy="92" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 110 92)" />
+              <line x1="115" y1="92" x2="115" y2="60" stroke="var(--voice-1)" stroke-width="1.5" />
+              <circle cx="123" cy="92" r="2.1" fill="var(--voice-2)" />
+              <!-- 附点 -->
+
+              <!-- D4 (八分 y=87, x=212) -->
+              <ellipse cx="212" cy="87" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 212 87)" />
+              <line x1="217" y1="87" x2="217" y2="56" stroke="var(--voice-1)" stroke-width="1.5" />
+              <path d="M217,56 Q226,62 224,70" fill="none" stroke="var(--voice-1)" stroke-width="1.6" />
+
+              <!-- E4 + G4 (两个八分连梁 y=82, y=72, x=246, 280) -->
+              <ellipse cx="246" cy="82" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 246 82)" />
+              <ellipse cx="280" cy="72" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 280 72)" />
+              <line x1="251" y1="82" x2="251" y2="49" stroke="var(--voice-1)" stroke-width="1.5" />
+              <line x1="285" y1="72" x2="285" y2="43" stroke="var(--voice-1)" stroke-width="1.5" />
+              <line x1="250.5" y1="49" x2="285.5" y2="43" stroke="var(--voice-1)" stroke-width="3.2" />
+
+              <!-- E4 (第4拍 四分音符 y=82, x=314) -->
+              <ellipse cx="314" cy="82" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 314 82)" />
+              <line x1="319" y1="82" x2="319" y2="50" stroke="var(--voice-1)" stroke-width="1.5" />
+
+              <!-- 小节 2: 二分音符 A4 (y=67, x=395, 2拍) + 四分休止符 (第3拍 x=531) + 四分 G4 (第4拍 y=72, x=599) -->
+              <ellipse
+                cx="395"
+                cy="67"
+                rx="5.6"
+                ry="4"
+                fill="none"
+                stroke="var(--voice-2)"
+                stroke-width="1.9"
+                transform="rotate(-18 395 67)"
+              />
+              <line x1="400" y1="67" x2="400" y2="36" stroke="var(--voice-2)" stroke-width="1.5" />
+              <!-- 四分休止符符号 -->
+              <path
+                d="M529,49 L535,57 L528,64 L535,71 Q528,74 530,79"
+                fill="none"
+                stroke="var(--text-muted)"
+                stroke-width="2"
+              />
+              <!-- G4 四分 -->
+              <ellipse cx="599" cy="72" rx="5.5" ry="4" fill="var(--voice-1)" transform="rotate(-18 599 72)" />
+              <line x1="604" y1="72" x2="604" y2="41" stroke="var(--voice-1)" stroke-width="1.5" />
+
+              <!-- 垂直对齐引导虚线 -->
+              <g stroke="var(--border-line)" stroke-dasharray="3 3" stroke-width="1">
+                <line x1="110" y1="98" x2="110" y2="142" />
+                <line x1="212" y1="98" x2="212" y2="142" />
+                <line x1="246" y1="98" x2="246" y2="142" />
+                <line x1="280" y1="98" x2="280" y2="142" />
+                <line x1="314" y1="98" x2="314" y2="142" />
+                <line x1="389" y1="98" x2="389" y2="142" />
+                <line x1="525" y1="98" x2="525" y2="142" />
+                <line x1="593" y1="98" x2="593" y2="142" />
+              </g>
+
+              <!-- 下半部：钢琴卷帘窗 (两小节，每拍宽 68px，每半拍 34px) -->
+              <text x="14" y="132" font-size="11" font-weight="600" fill="var(--text-muted)">
+                视图 B · 钢琴卷帘窗（横轴长度直接反映时值，纵轴位置对应音高）
+              </text>
+              <!-- 卷帘背景框 x: 110..382 (Bar1, 272px), 389..661 (Bar2, 272px) -->
+              <rect x="110" y="142" width="272" height="96" fill="var(--bg-paper)" stroke="var(--border-strong)" />
+              <rect x="389" y="142" width="272" height="96" fill="var(--bg-paper)" stroke="var(--border-strong)" />
+
+              <!-- 左侧键位标签 A4, G4, F4, E4, D4, C4 (每行 16px) -->
+              <g font-size="10" class="mono-text muted-text" text-anchor="end">
+                <text x="102" y="154">A4</text>
+                <text x="102" y="170">G4</text>
+                <text x="102" y="186">F4</text>
+                <text x="102" y="202">E4</text>
+                <text x="102" y="218">D4</text>
+                <text x="102" y="234">C4</text>
+              </g>
+
+              <!-- 网格线 -->
+              <g stroke="var(--border-line)" stroke-width="0.8">
+                <!-- 横线 -->
+                <line x1="110" y1="158" x2="661" y2="158" />
+                <line x1="110" y1="174" x2="661" y2="174" />
+                <line x1="110" y1="190" x2="661" y2="190" />
+                <line x1="110" y1="206" x2="661" y2="206" />
+                <line x1="110" y1="222" x2="661" y2="222" />
+                <!-- 竖拍线 Bar1 -->
+                <line x1="178" y1="142" x2="178" y2="238" />
+                <line x1="246" y1="142" x2="246" y2="238" />
+                <line x1="314" y1="142" x2="314" y2="238" />
+                <!-- 竖拍线 Bar2 -->
+                <line x1="457" y1="142" x2="457" y2="238" />
+                <line x1="525" y1="142" x2="525" y2="238" />
+                <line x1="593" y1="142" x2="593" y2="238" />
+              </g>
+
+              <!-- MIDI 音符条 -->
+              <!-- C4 附点四分 1.5拍 = 102px -->
+              <rect x="111" y="223" width="100" height="14" rx="2" fill="var(--voice-1)" />
+              <!-- D4 八分 0.5拍 = 34px -->
+              <rect x="212" y="207" width="33" height="14" rx="2" fill="var(--voice-1)" />
+              <!-- E4 八分 -->
+              <rect x="246" y="191" width="33" height="14" rx="2" fill="var(--voice-1)" />
+              <!-- G4 八分 -->
+              <rect x="280" y="159" width="33" height="14" rx="2" fill="var(--voice-1)" />
+              <!-- E4 四分 68px -->
+              <rect x="314" y="191" width="66" height="14" rx="2" fill="var(--voice-1)" />
+
+              <!-- Bar2: A4 二分 2拍 = 136px -->
+              <rect x="390" y="143" width="133" height="14" rx="2" fill="var(--voice-2)" />
+              <!-- Bar2 第3拍 空白休止标注 -->
+              <rect x="526" y="144" width="66" height="92" fill="var(--accent-soft)" opacity="0.55" />
+              <text x="559" y="194" font-size="10" text-anchor="middle" fill="var(--voice-2)">休止留白</text>
+              <!-- Bar2 第4拍 G4 四分 -->
+              <rect x="593" y="159" width="66" height="14" rx="2" fill="var(--voice-1)" />
+
+              <!-- 底部拍点标尺 -->
+              <g font-size="10" class="mono-text muted-text">
+                <text x="112" y="254">1.1</text>
+                <text x="178" y="254">1.2</text>
+                <text x="246" y="254">1.3</text>
+                <text x="314" y="254">1.4</text>
+                <text x="390" y="254">2.1</text>
+                <text x="457" y="254">2.2</text>
+                <text x="525" y="254">2.3 (Rest)</text>
+                <text x="593" y="254">2.4</text>
+              </g>
+            </svg>
+
+            <figcaption class="figure-caption">
+              <strong>图 3-2　五线谱与钢琴卷帘窗的对应。</strong>
+              注意观察第 1 小节开头的
+              <strong>附点四分音符 C4</strong>
+              怎样在卷帘窗里直接跨过
+              <code>1.2</code>
+              拍线延伸到半拍位置，以及第 2 小节第 3 拍的
+              <strong>四分休止符</strong>
+              在卷帘窗里如何表现为一整拍的空白。
+            </figcaption>
+          </figure>
+
+          <h2 id="sec-3-5">
+            <span class="sec-num">3.5</span>
+            节拍器与时间感
+          </h2>
+
+          <p>
+            在 DAW 里录制 MIDI
+            时，不少人会嫌节拍器（Click）的提示音烦人，选择关掉节拍器自由演奏，录完后再一键量化（Quantize）对齐网格。但如果在没有稳定脉冲参照的情况下演奏，碰到好弹的地方往往会不知不觉加快，碰到不顺手的地方又会放慢。等到后期用
+            100%
+            量化硬把音符拉回格子时，原本偏移较大的音符可能会被吸到错误的拍点上，整段演奏也会失去自然的轻重和微小的呼吸。
+          </p>
+
+          <p>
+            更好的做法是把节拍器当作一起演奏的鼓手搭档，在练习和录音时借助它把内在的时间感（Internal
+            Clock）养稳。当你的落键和节拍器的滴答声完全重合时，两者的声音会融在一起，节拍器反而不会显得刺耳。再往后练习时，可以把
+            DAW 节拍器的速度减半，让它只敲在
+            <strong>第 2 拍和第 4 拍</strong>
+            上，把第 1 拍和第 3
+            拍的脉冲留给自己的身体去数。做到这一点之后，录下来的演奏通常既稳又自然，甚至不需要大幅度的网格量化。
+          </p>
+
+          <h2 id="sec-3-6">
+            <span class="sec-num">3.6</span>
+            键盘训练：稳定地演奏不同节奏型
+          </h2>
+
+          <p>
+            下面我们在键盘上做一组双手的节奏训练。很多时候写伴奏或织体容易显得单薄，一个原因是左右手总是同步落在完全一样的拍点上。通过让左手稳稳地打拍子、右手轮流切换不同的拍内细分，双手就能开始分别承担不同的节奏角色。
+          </p>
+
+          <div class="widget-card">
+            <div class="widget-header">
+              <div class="widget-title">
+                <span class="widget-tag">在键盘上感受</span>
+                四种常用单拍节奏型示范（左手 C3 恒定拍 + 右手 C4–G4 节奏型）
+              </div>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.75rem">
+              先点击试听每种节奏型里左右手的配合关系，再把上方的节拍器设在 88～100 BPM，在自己的键盘上跟着弹奏：
+            </p>
+            <div class="widget-controls">
+              <button class="btn" type="button" data-rhythm="eighths">① 均匀八分音符 (1 &amp; 2 &amp;)</button>
+              <button class="btn" type="button" data-rhythm="dotted">② 附点助跑 (附点八分 + 十六分)</button>
+              <button class="btn" type="button" data-rhythm="syncop">③ 拍内切分 (十六 + 八分 + 十六)</button>
+              <button class="btn" type="button" data-rhythm="triplet">④ 滚动三连音 (一拍均分三份)</button>
+            </div>
+            <div class="readout-strip" id="rhythm-tip">
+              点击上方按钮试听：左手低音每拍稳稳落一次，右手在高八度演奏对应的拍内细分。
+            </div>
+          </div>
+
+          <div class="practice-box">
+            <div class="box-eyebrow">每日键盘训练 · 20 分钟</div>
+            <h3>阶段 Ⅰ–Ⅱ 衔接：内在拍点与节奏换挡</h3>
+            <ol>
+              <li>
+                <strong>默数校验（3 分钟）：</strong>
+                把节拍器设在 96 BPM，先跟着拍手 1 小节，接着停下手在心里默数 1 小节，到第 3 小节第 1
+                拍重新拍下去，检查自己有没有比节拍器抢快或拖慢。
+              </li>
+              <li>
+                <strong>双手节奏换挡（10 分钟）：</strong>
+                左手稳定在每拍正点弹一次低音
+                <code>C3</code>
+                （保持均匀，不随右手晃动），右手在
+                <code>C4</code>
+                或
+                <code>C4–D4–E4–G4</code>
+                上按顺序切换节奏型：第 1 小节弹
+                <strong>四分音符</strong>
+                → 第 2 小节接
+                <strong>八分音符</strong>
+                → 第 3 小节接
+                <strong>三连音</strong>
+                → 第 4 小节接
+                <strong>十六分音符</strong>
+                ，循环反复，确保切换瞬间基础拍速纹丝不动。
+              </li>
+              <li>
+                <strong>正反拍交替练习（7 分钟）：</strong>
+                左手依然每拍弹在正拍上，右手只弹每拍正中间的反拍（
+                <code>&amp;</code>
+                位），正拍留空，感受左右手像齿轮一样错开咬合的节奏感。
+              </li>
+            </ol>
+          </div>
+
+          <div class="summary-box">
+            <h3>本章要点回顾</h3>
+            <ul>
+              <li>
+                <strong>拍、速度与拍号：</strong>
+                拍是音乐的时间脉冲，BPM 决定拍子的快慢，拍号（如
+                <code>4/4</code>
+                、
+                <code>3/4</code>
+                、
+                <code>6/8</code>
+                ）决定拍子如何按强弱分组并组成小节。
+              </li>
+              <li>
+                <strong>时值树与扩展记号：</strong>
+                音符按二等分比例组织，休止符与音符一样有精确的时值。附点、延音线与三连音能打破方正的均分，让节奏更灵活。
+              </li>
+              <li>
+                <strong>强弱拍是心理参照：</strong>
+                <code>4/4</code>
+                拍有“强–弱–次强–弱”的重力层级，反拍与切分正是建立在这层稳定预期之上的。
+              </li>
+              <li>
+                <strong>五线谱与卷帘窗并用：</strong>
+                五线谱擅长清晰表达节拍分组，钢琴卷帘窗擅长精确查看和调整音符起止位置，把两者对照起来读图效率最高。
+              </li>
+            </ul>
+          </div>
+
+          <nav class="chapter-pager">
+            <a class="pager-link" href="chapter-02.html">
+              <span class="dir">← 上一章</span>
+              <span class="tit">第 2 章　键盘与音高空间</span>
+            </a>
+            <a class="pager-link" href="chapter-05.html" style="text-align: right">
+              <span class="dir">下一章 →</span>
+              <span class="tit">第 5 章　节奏的骨架</span>
+            </a>
+          </nav>
+        </article>
+      </main>
+    </div>
+
+    <script src="assets/audio.js"></script>
+    <script src="assets/labs.js"></script>
+    <script src="assets/chapter-03.js"></script>
+  </body>
 </html>

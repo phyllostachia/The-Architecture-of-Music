@@ -1,29 +1,33 @@
 /* 《音乐的构造与表达》出版级样式表 */
 :root {
-  --bg-paper: #F7F5F0;
-  --bg-sidebar: #EFECE5;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #EAE6DC;
-  --text-main: #22201D;
+  --bg-paper: #f7f5f0;
+  --bg-sidebar: #efece5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eae6dc;
+  --text-main: #22201d;
   --text-muted: #666159;
-  --text-faint: #948E84;
-  --border-line: #DCD6CA;
-  --border-strong: #BFB7A8;
+  --text-faint: #948e84;
+  --border-line: #dcd6ca;
+  --border-strong: #bfb7a8;
 
   /* 克制的强调色与全书统一的声部/维度色标 */
-  --accent: #8C3B2B;        /* 朱砂褐：主强调色 */
+  --accent: #8c3b2b; /* 朱砂褐：主强调色 */
   --accent-soft: rgba(140, 59, 43, 0.12);
-  --voice-1: #2E5B88;       /* 群青：第一声部 / 音高 / 主旋律 */
-  --voice-2: #8C3B2B;       /* 朱砂：第二声部 / 强拍 / 动机焦点 */
-  --voice-3: #3B7A57;       /* 苍绿：第三声部 / 辅层 / 持续音 */
-  --voice-4: #8A6D2F;       /* 赭黄：第四声部 / 低音 / 时间标尺 */
+  --voice-1: #2e5b88; /* 群青：第一声部 / 音高 / 主旋律 */
+  --voice-2: #8c3b2b; /* 朱砂：第二声部 / 强拍 / 动机焦点 */
+  --voice-3: #3b7a57; /* 苍绿：第三声部 / 辅层 / 持续音 */
+  --voice-4: #8a6d2f; /* 赭黄：第四声部 / 低音 / 时间标尺 */
 
-  --key-white: #FCFBF8;
-  --key-black: #2A2825;
-  --key-active: #D97B59;
+  --key-white: #fcfbf8;
+  --key-black: #2a2825;
+  --key-active: #d97b59;
 
-  --font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, "Times New Roman", serif;
-  --font-sans: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-serif:
+    "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", Georgia, "Times New Roman",
+    serif;
+  --font-sans:
+    "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", -apple-system,
+    sans-serif;
   --font-mono: "JetBrains Mono", "Consolas", "SFMono-Regular", monospace;
 
   --sidebar-width: 280px;
@@ -33,27 +37,29 @@
 [data-theme="dark"] {
   --bg-paper: #181715;
   --bg-sidebar: #131210;
-  --bg-surface: #211F1C;
-  --bg-subtle: #2A2723;
-  --text-main: #E6E1D8;
-  --text-muted: #A39C91;
-  --text-faint: #6E685F;
-  --border-line: #33302B;
-  --border-strong: #4A453E;
+  --bg-surface: #211f1c;
+  --bg-subtle: #2a2723;
+  --text-main: #e6e1d8;
+  --text-muted: #a39c91;
+  --text-faint: #6e685f;
+  --border-line: #33302b;
+  --border-strong: #4a453e;
 
-  --accent: #D4745E;
+  --accent: #d4745e;
   --accent-soft: rgba(212, 116, 94, 0.16);
-  --voice-1: #6798C8;
-  --voice-2: #D4745E;
-  --voice-3: #66AD84;
-  --voice-4: #C9A55A;
+  --voice-1: #6798c8;
+  --voice-2: #d4745e;
+  --voice-3: #66ad84;
+  --voice-4: #c9a55a;
 
-  --key-white: #DCD7CE;
+  --key-white: #dcd7ce;
   --key-black: #191816;
-  --key-active: #D4745E;
+  --key-active: #d4745e;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -150,7 +156,9 @@ body {
   color: var(--text-muted);
   font-size: 0.88rem;
   line-height: 1.45;
-  transition: background-color 0.15s, color 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 
 .nav-list a:hover {
@@ -218,7 +226,9 @@ body {
   padding: 0.28rem 0.65rem;
   border-radius: 3px;
   cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
 
 .theme-toggle:hover {
@@ -432,7 +442,7 @@ blockquote p:last-child {
 .btn.active {
   background-color: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .figure-caption {
@@ -591,7 +601,9 @@ blockquote p:last-child {
   font-size: 0.68rem;
   color: var(--text-faint);
   user-select: none;
-  transition: transform 0.08s, border-color 0.12s;
+  transition:
+    transform 0.08s,
+    border-color 0.12s;
 }
 
 .step-cell.beat-head {
@@ -707,7 +719,9 @@ blockquote p:last-child {
   border: 1px solid var(--border-line);
   border-radius: 4px;
   padding: 1.25rem 1.45rem;
-  transition: border-color 0.15s, transform 0.15s;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
 }
 
 .chapter-card:hover {
@@ -734,20 +748,50 @@ blockquote p:last-child {
   line-height: 1.65;
 }
 
-.main-pane { min-width: 0; }
-.menu-button { display: none; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.nav-list .toc-sublist a { font-size: .82rem; padding: .32rem .45rem; }
-.widget-card, .figure-card { overflow-x: auto; }
-input[type="range"] { accent-color: var(--accent); max-width: 100%; }
-h2[id] { scroll-margin-top: 1.5rem; }
+.main-pane {
+  min-width: 0;
+}
+.menu-button {
+  display: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.nav-list .toc-sublist a {
+  font-size: 0.82rem;
+  padding: 0.32rem 0.45rem;
+}
+.widget-card,
+.figure-card {
+  overflow-x: auto;
+}
+input[type="range"] {
+  accent-color: var(--accent);
+  max-width: 100%;
+}
+h2[id] {
+  scroll-margin-top: 1.5rem;
+}
 
 /* 响应式：小屏顶部折叠导航 */
 @media (max-width: 960px) {
-  .menu-button { display: block; align-self: flex-start; }
-  .sidebar-footer { margin-top: .8rem; padding-top: .8rem; }
-  .widget-card, .figure-card { padding: 1rem; }
-  .btn, .theme-toggle { min-height: 40px; }
+  .menu-button {
+    display: block;
+    align-self: flex-start;
+  }
+  .sidebar-footer {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+  }
+  .widget-card,
+  .figure-card {
+    padding: 1rem;
+  }
+  .btn,
+  .theme-toggle {
+    min-height: 40px;
+  }
   .book-layout {
     flex-direction: column;
   }

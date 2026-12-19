@@ -1,18 +1,20 @@
 (function () {
   let activeStop = null;
   let scheduledOutput = null;
-  window.addEventListener("pagehide", () => activeStop?.());
-  // 2. 轻量合成声音引擎（无需外部音频采样，支持离线发音）
+  window.addEventListener('pagehide', () => activeStop?.());
+  // 轻量合成声音引擎（无需外部音频采样，支持离线发音）
   const MusicEngine = {
     ctx: null,
-    stopLoop() { activeStop?.(); },
+    stopLoop() {
+      activeStop?.();
+    },
 
     ensureContext() {
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         this.ctx = new AudioCtx();
       }
-      if (this.ctx.state === "suspended") {
+      if (this.ctx.state === 'suspended') {
         this.ctx.resume();
       }
       return this.ctx;
@@ -23,7 +25,20 @@
     },
 
     midiToName(midi) {
-      const names = ["C", "C♯/D♭", "D", "D♯/E♭", "E", "F", "F♯/G♭", "G", "G♯/A♭", "A", "A♯/B♭", "B"];
+      const names = [
+        'C',
+        'C♯/D♭',
+        'D',
+        'D♯/E♭',
+        'E',
+        'F',
+        'F♯/G♭',
+        'G',
+        'G♯/A♭',
+        'A',
+        'A♯/B♭',
+        'B',
+      ];
       const octave = Math.floor(midi / 12) - 1;
       return names[midi % 12] + octave;
     },
@@ -38,7 +53,7 @@
       const freq = opts.freq || this.midiToFreq(opts.midi ?? 60);
       const duration = opts.duration ?? 0.45;
       const peakGain = opts.gain ?? 0.24;
-      const wave = opts.wave || "piano"; // 'sine' | 'triangle' | 'sawtooth' | 'piano'
+      const wave = opts.wave || 'piano'; // 'sine' | 'triangle' | 'sawtooth' | 'piano'
       const attack = opts.attack ?? 0.012;
       const release = opts.release ?? 0.18;
 
@@ -46,21 +61,27 @@
       master.gain.setValueAtTime(0.0001, now);
       master.gain.linearRampToValueAtTime(peakGain, now + attack);
 
-      if (wave === "piano") {
+      if (wave === 'piano') {
         // 温润的电钢/木钢琴混合泛音色，适合长时间试听乐理谱例
-        master.gain.exponentialRampToValueAtTime(Math.max(0.0001, peakGain * 0.42), now + attack + duration * 0.55);
+        master.gain.exponentialRampToValueAtTime(
+          Math.max(0.0001, peakGain * 0.42),
+          now + attack + duration * 0.55,
+        );
         master.gain.exponentialRampToValueAtTime(0.0001, now + duration + release);
 
         const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
+        filter.type = 'lowpass';
         filter.frequency.setValueAtTime(Math.min(5200, freq * 6.5), now);
-        filter.frequency.exponentialRampToValueAtTime(Math.max(400, freq * 2.1), now + duration + release);
+        filter.frequency.exponentialRampToValueAtTime(
+          Math.max(400, freq * 2.1),
+          now + duration + release,
+        );
 
         const osc1 = ctx.createOscillator();
         const osc2 = ctx.createOscillator();
         const g2 = ctx.createGain();
-        osc1.type = "triangle";
-        osc2.type = "sine";
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
         osc1.frequency.setValueAtTime(freq, now);
         osc2.frequency.setValueAtTime(freq * 2, now);
         g2.gain.setValueAtTime(0.22, now);
@@ -81,8 +102,8 @@
         osc.frequency.setValueAtTime(freq, now);
 
         const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(wave === "sawtooth" ? Math.min(3600, freq * 5) : 8000, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(wave === 'sawtooth' ? Math.min(3600, freq * 5) : 8000, now);
 
         master.gain.setValueAtTime(peakGain, now + Math.max(attack, duration - 0.02));
         master.gain.exponentialRampToValueAtTime(0.0001, now + duration + release);
@@ -104,7 +125,7 @@
       const now = when !== undefined ? when : ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = "triangle";
+      osc.type = 'triangle';
       osc.frequency.setValueAtTime(accent ? 1180 : 780, now);
       osc.frequency.exponentialRampToValueAtTime(accent ? 620 : 420, now + 0.035);
       gain.gain.setValueAtTime(accent ? 0.26 : 0.13, now);
@@ -137,11 +158,11 @@
     playKick(opts = {}) {
       const ctx = this.ensureContext();
       const now = opts.when ?? ctx.currentTime;
-      const peak = opts.gain ?? 0.40;
+      const peak = opts.gain ?? 0.4;
 
       const osc = ctx.createOscillator();
       const env = ctx.createGain();
-      osc.type = "sine";
+      osc.type = 'sine';
       osc.frequency.setValueAtTime(148, now);
       osc.frequency.exponentialRampToValueAtTime(46, now + 0.11);
       env.gain.setValueAtTime(0.0001, now);
@@ -154,7 +175,7 @@
 
       const click = ctx.createOscillator();
       const cEnv = ctx.createGain();
-      click.type = "triangle";
+      click.type = 'triangle';
       click.frequency.setValueAtTime(320, now);
       click.frequency.exponentialRampToValueAtTime(90, now + 0.018);
       cEnv.gain.setValueAtTime(peak * 0.28, now);
@@ -178,7 +199,7 @@
       const src = ctx.createBufferSource();
       src.buffer = this.getNoiseBuffer();
       const filter = ctx.createBiquadFilter();
-      filter.type = ghost ? "bandpass" : "highpass";
+      filter.type = ghost ? 'bandpass' : 'highpass';
       filter.frequency.setValueAtTime(ghost ? 2100 : 1200, now);
       if (ghost) filter.Q.setValueAtTime(1.4, now);
       const nEnv = ctx.createGain();
@@ -193,7 +214,7 @@
 
       const body = ctx.createOscillator();
       const bEnv = ctx.createGain();
-      body.type = "triangle";
+      body.type = 'triangle';
       body.frequency.setValueAtTime(ghost ? 215 : 186, now);
       body.frequency.exponentialRampToValueAtTime(ghost ? 155 : 118, now + 0.055);
       bEnv.gain.setValueAtTime(peak * (ghost ? 0.45 : 0.72), now);
@@ -211,16 +232,16 @@
       const ctx = this.ensureContext();
       const now = opts.when ?? ctx.currentTime;
       const open = Boolean(opts.open);
-      const peak = opts.gain ?? 0.10;
+      const peak = opts.gain ?? 0.1;
       const dur = open ? 0.22 : 0.042;
 
       const src = ctx.createBufferSource();
       src.buffer = this.getNoiseBuffer();
       const hp = ctx.createBiquadFilter();
-      hp.type = "highpass";
+      hp.type = 'highpass';
       hp.frequency.setValueAtTime(open ? 6800 : 7800, now);
       const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
+      bp.type = 'bandpass';
       bp.frequency.setValueAtTime(10200, now);
       bp.Q.setValueAtTime(0.8, now);
       const env = ctx.createGain();
@@ -241,13 +262,13 @@
     playRim(opts = {}) {
       const ctx = this.ensureContext();
       const now = opts.when ?? ctx.currentTime;
-      const peak = opts.gain ?? 0.20;
+      const peak = opts.gain ?? 0.2;
       const freq = opts.freq ?? 920;
       const osc = ctx.createOscillator();
       const osc2 = ctx.createOscillator();
       const g = ctx.createGain();
-      osc.type = "triangle";
-      osc2.type = "sine";
+      osc.type = 'triangle';
+      osc2.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
       osc.frequency.exponentialRampToValueAtTime(freq * 0.62, now + 0.025);
       osc2.frequency.setValueAtTime(freq * 2.1, now);
@@ -279,23 +300,29 @@
 
       const osc1 = ctx.createOscillator();
       const osc2 = ctx.createOscillator();
-      osc1.type = "triangle";
-      osc2.type = "sawtooth";
+      osc1.type = 'triangle';
+      osc2.type = 'sawtooth';
       osc1.frequency.setValueAtTime(freq, now);
       osc2.frequency.setValueAtTime(freq, now);
 
       const subG = ctx.createGain();
       subG.gain.setValueAtTime(0.28, now);
       const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
+      filter.type = 'lowpass';
       filter.frequency.setValueAtTime(Math.min(1100, freq * 7), now);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(180, freq * 2.4), now + Math.max(0.08, dur * 0.85));
+      filter.frequency.exponentialRampToValueAtTime(
+        Math.max(180, freq * 2.4),
+        now + Math.max(0.08, dur * 0.85),
+      );
       filter.Q.setValueAtTime(1.1, now);
 
       const env = ctx.createGain();
       env.gain.setValueAtTime(0.0001, now);
       env.gain.linearRampToValueAtTime(peak, now + 0.008);
-      env.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak * 0.65), now + Math.max(0.04, dur * 0.5));
+      env.gain.exponentialRampToValueAtTime(
+        Math.max(0.0001, peak * 0.65),
+        now + Math.max(0.04, dur * 0.5),
+      );
       env.gain.exponentialRampToValueAtTime(0.0001, now + dur + release);
 
       osc1.connect(filter);
@@ -321,13 +348,16 @@
       const bright = opts.brightness ?? 1;
 
       const osc = ctx.createOscillator();
-      osc.type = opts.wave || "triangle";
+      osc.type = opts.wave || 'triangle';
       osc.frequency.setValueAtTime(freq, now);
 
       const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
+      filter.type = 'lowpass';
       filter.frequency.setValueAtTime(Math.min(5800, freq * 6.5 * bright), now);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.9), now + Math.max(0.06, dur * 0.9));
+      filter.frequency.exponentialRampToValueAtTime(
+        Math.max(420, freq * 1.9),
+        now + Math.max(0.06, dur * 0.9),
+      );
 
       const env = ctx.createGain();
       env.gain.setValueAtTime(0.0001, now);
@@ -358,7 +388,7 @@
           gain: perVoice * (idx === midis.length - 1 ? 1.08 : 0.96),
           attack: opts.attack ?? 0.008,
           release: opts.release ?? 0.14,
-          wave: opts.wave || "piano"
+          wave: opts.wave || 'piano',
         });
       });
     },
@@ -392,7 +422,7 @@
       const interval = cfg.interval ?? 22;
 
       const clearUITimers = () => {
-        uiTimers.forEach(id => clearTimeout(id));
+        uiTimers.forEach((id) => clearTimeout(id));
         uiTimers.clear();
       };
 
@@ -414,7 +444,7 @@
           const stepDur = cfg.getStepDur(stepIdx);
           if (!Number.isFinite(stepDur) || stepDur <= 0) {
             stop();
-            throw new RangeError("步长必须为正且有限");
+            throw new RangeError('步长必须为正且有限');
           }
           // 只在同步调度期间路由声音，独立试听仍走默认输出。
           scheduledOutput = output;
@@ -428,7 +458,8 @@
           }
           if (!running) return;
           nextTime += stepDur;
-          const total = typeof cfg.getTotalSteps === "function" ? cfg.getTotalSteps() : (cfg.totalSteps ?? 16);
+          const total =
+            typeof cfg.getTotalSteps === 'function' ? cfg.getTotalSteps() : (cfg.totalSteps ?? 16);
           stepIdx = (stepIdx + 1) % total;
         }
       };
@@ -454,9 +485,9 @@
         },
         isRunning() {
           return running;
-        }
+        },
       };
-    }
+    },
   };
 
   window.MusicEngine = MusicEngine;

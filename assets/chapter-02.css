@@ -16,7 +16,7 @@
   transition: fill 0.08s;
 }
 .piano-svg .b-key:hover {
-  fill: #44403B;
+  fill: #44403b;
 }
 .piano-svg .w-key.active,
 .piano-svg .b-key.active {

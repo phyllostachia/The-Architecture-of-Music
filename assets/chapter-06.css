@@ -39,7 +39,10 @@
   border-radius: 2px;
   background-color: var(--bg-subtle);
   border: 1px solid transparent;
-  transition: background-color 0.08s, opacity 0.08s, outline 0.08s;
+  transition:
+    background-color 0.08s,
+    opacity 0.08s,
+    outline 0.08s;
 }
 .pr-cell.bar-mid {
   border-left: 1.5px solid var(--border-strong);

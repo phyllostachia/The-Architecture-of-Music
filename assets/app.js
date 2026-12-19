@@ -1,14 +1,21 @@
 /* 《音乐的构造与表达》导航与主题 */
 (function () {
-  // 1. 主题切换与持久化
+  // 主题切换与持久化
   let savedTheme;
-  try { savedTheme = localStorage.getItem("music-book-theme"); } catch { /* 禁用存储时仅保留本页设置 */ }
-  if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-    document.documentElement.setAttribute("data-theme", "dark");
+  try {
+    savedTheme = localStorage.getItem('music-book-theme');
+  } catch {
+    /* 禁用存储时仅保留本页设置 */
+  }
+  if (
+    savedTheme === 'dark' ||
+    (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)
+  ) {
+    document.documentElement.setAttribute('data-theme', 'dark');
   }
 
-  window.addEventListener("DOMContentLoaded", () => {
-    const sidebar = document.querySelector(".sidebar");
+  window.addEventListener('DOMContentLoaded', () => {
+    const sidebar = document.querySelector('.sidebar');
     sidebar.innerHTML = `
       <button class="theme-toggle menu-button" aria-controls="contents" aria-expanded="false">全书目录</button>
       <nav id="contents" aria-label="全书目录">
@@ -54,42 +61,48 @@
         <button id="theme-toggle" class="theme-toggle" type="button">夜间纸面</button>
       </div>
     `;
-    const menu = sidebar.querySelector(".menu-button");
-    menu.onclick = () => menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") !== "true");
-    const file = location.pathname.split("/").pop() || "index.html";
-    const current = [...sidebar.querySelectorAll(".nav-list a[href]")].find(a => a.getAttribute("href") === file);
+    const menu = sidebar.querySelector('.menu-button');
+    menu.onclick = () =>
+      menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+    const file = location.pathname.split('/').pop() || 'index.html';
+    const current = [...sidebar.querySelectorAll('.nav-list a[href]')].find(
+      (a) => a.getAttribute('href') === file,
+    );
     if (current) {
-      current.classList.add("active");
-      current.setAttribute("aria-current", "page");
-      const sections = document.createElement("ul");
-      sections.className = "toc-sublist";
-      for (const heading of document.querySelectorAll("article h2[id]")) {
-        const item = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = "#" + heading.id;
-        link.textContent = [...heading.childNodes].map(node => node.textContent.trim()).join(" ");
-        link.onclick = () => menu.setAttribute("aria-expanded", "false");
+      current.classList.add('active');
+      current.setAttribute('aria-current', 'page');
+      const sections = document.createElement('ul');
+      sections.className = 'toc-sublist';
+      for (const heading of document.querySelectorAll('article h2[id]')) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '#' + heading.id;
+        link.textContent = [...heading.childNodes].map((node) => node.textContent.trim()).join(' ');
+        link.onclick = () => menu.setAttribute('aria-expanded', 'false');
         item.append(link);
         sections.append(item);
       }
       if (sections.childElementCount) current.after(sections);
       if (current.offsetTop > sidebar.clientHeight) sidebar.scrollTop = current.offsetTop - 80;
     }
-    const toggleBtn = document.getElementById("theme-toggle");
+    const toggleBtn = document.getElementById('theme-toggle');
     if (toggleBtn) {
       const syncLabel = () => {
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        toggleBtn.textContent = isDark ? "浅色纸面" : "夜间纸面";
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        toggleBtn.textContent = isDark ? '浅色纸面' : '夜间纸面';
       };
       syncLabel();
-      toggleBtn.addEventListener("click", () => {
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        const next = isDark ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        try { localStorage.setItem("music-book-theme", next); } catch { /* 仍可切换 */ }
+      toggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('music-book-theme', next);
+        } catch {
+          /* 仍可切换 */
+        }
         syncLabel();
       });
     }
   });
-
 })();
